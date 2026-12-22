@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>File Magic Bytes &amp; Entropy Identifier — Offline Binary Header Tool | Lureflint</title>
+  <meta name="description" content="Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lureflint.github.io/tools/magic-bytes-identifier/">
+  <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://lureflint.github.io/feed.xml">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <meta property="og:site_name" content="Lureflint">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="File Magic Bytes &amp; Entropy Identifier — Offline Binary Header Tool | Lureflint">
+  <meta property="og:description" content="Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.">
+  <meta property="og:url" content="https://lureflint.github.io/tools/magic-bytes-identifier/">
+  <meta property="og:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="File Magic Bytes &amp; Entropy Identifier — Offline Binary Header Tool | Lureflint">
+  <meta name="twitter:description" content="Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.">
+  <meta name="twitter:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lureflint.github.io/#org", "name": "Lureflint Security Research", "url": "https://lureflint.github.io/", "logo": {"@type": "ImageObject", "url": "https://lureflint.github.io/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://lureflint.github.io/#website", "url": "https://lureflint.github.io/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://lureflint.github.io/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://lureflint.github.io/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebApplication", "name": "File Magic Bytes Identifier", "url": "https://lureflint.github.io/tools/magic-bytes-identifier/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy."}]}</script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Lureflint Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lfh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lfh-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lfh-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lfh-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lfh-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lfh-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+        <span>Lure<span class="brand-accent">flint</span></span>
+        <span class="brand-tag">Offline</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links"><li><a href="../../index.html">Dissector</a></li><li><a href="../../tools/index.html" class="active">Tools</a></li><li><a href="../../guides/index.html">520+ Guides</a></li><li><a href="../../samples/index.html">Samples</a></li><li><a href="../../about/index.html">About</a></li><li><a href="../../contact/index.html">Contact</a></li></ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-donate btn-sm header-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="../../index.html#lure-workbench">Open Dissector</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="../../index.html">Dissector</a><a href="../../tools/index.html">Tools</a><a href="../../guides/index.html">520+ Guides</a><a href="../../samples/index.html">Samples</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact</a>
+    <a class="mobile-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support &amp; Donate (PayPal)</span></a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <section class="section" style="padding-bottom:10px">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span>/</span> <a href="../../tools/index.html">Tools</a> <span>/</span> <span>File Magic Bytes Identifier</span></nav>
+            <span class="pill pill-safe" style="margin-bottom:10px">HEX/MIME &bull; 100% Client-Side</span>
+            <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 12px">File Magic Bytes Identifier</h1>
+            <p style="color:var(--text-secondary);max-width:740px;font-size:1.05rem;margin:0">Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.</p>
+          </div>
+        </section>
+        <section class="section" style="padding-top:10px"><div class="container"><h2 class="sr-only">Interactive Decoder Workbench</h2><div class="decoder-box">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <h3 style="margin:0;font-family:var(--font-display)">Offline Quick Decoder Workbench</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <label for="dec-op" class="sr-only">Transform Operation</label>
+      <select id="dec-op" class="search-input" style="flex:0 0 auto;padding:8px 12px"><option value="b64-utf16">Base64 → UTF-16LE (PowerShell -enc)</option><option value="b64-utf8">Base64 → UTF-8 Decode</option><option value="b64-enc">UTF-8 → Base64 Encode</option><option value="b32-dec">Base32 Decode</option><option value="hex-dec">Hex String → Text</option><option value="url-dec">URL / Percent Decode</option><option value="html-ent">HTML Entity Decode</option><option value="ps-clean">PowerShell / CMD Deobfuscator</option><option value="reverse">Reverse String</option><option value="xor-brute">XOR Brute-Force (0x01–0xFF, Magic Scored)</option><option value="xor-key">XOR With Custom Key (Hex or Text)</option><option value="magic" selected>Identify Magic Bytes + Entropy + SHA-256</option><option value="sha256">Compute SHA-256 / SHA-1 / MD5</option><option value="defang">Defang URLs / Domains / IPs / Emails</option></select>
+      <label for="dec-key" class="sr-only">Optional XOR Key</label>
+      <input id="dec-key" class="search-input" type="text" placeholder="XOR key (e.g. 0x42)" style="width:155px;flex:0 0 auto;padding:8px 12px">
+      <button type="button" id="dec-run" class="btn btn-primary btn-sm">Transform</button>
+      <button type="button" id="dec-copy" class="btn btn-secondary btn-sm">Copy Output</button>
+    </div>
+  </div>
+  <div class="decoder-grid">
+    <div>
+      <label for="dec-input" class="file-meta" style="display:block;margin-bottom:6px">Input (Base64 / Hex / Escaped / URL)</label>
+      <textarea id="dec-input" class="decoder-textarea" spellcheck="false" placeholder="Paste Base64, hex bytes, PowerShell -enc string, or URLs to decode offline..."></textarea>
+    </div>
+    <div>
+      <label for="dec-output" class="file-meta" style="display:block;margin-bottom:6px">Decoded Output</label>
+      <textarea id="dec-output" class="decoder-textarea" readonly spellcheck="false" placeholder="Output appears locally in milliseconds..."></textarea>
+    </div>
+  </div>
+</div></div></section>
+        <section class="section section-alt">
+          <div class="container">
+            <h2 style="font-family:var(--font-display);margin-top:0">Related Static Analysis Tools</h2>
+            <div class="grid-3"><a class="card" href="../../tools/clickfix-decoder/index.html"><h3>ClickFix Payload Decoder</h3><p>Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.</p></a><a class="card" href="../../tools/svg-phishing-analyzer/index.html"><h3>SVG Phishing Analyzer</h3><p>Inspect weaponized .svg attachments safely as inert tokens: &lt;script&gt;, &lt;foreignObject&gt;, onload=, data:text/html;base64 &amp; SMIL.</p></a><a class="card" href="../../tools/html-smuggling-extractor/index.html"><h3>HTML Smuggling Extractor</h3><p>Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.</p></a><a class="card" href="../../tools/hta-deobfuscator/index.html"><h3>HTA Static Deobfuscator</h3><p>Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.</p></a><a class="card" href="../../tools/qr-code-decoder/index.html"><h3>Offline Phishing QR Decoder</h3><p>Decode vector SVG (&lt;rect&gt;/&lt;path&gt;) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.</p></a><a class="card" href="../../tools/powershell-enc-decoder/index.html"><h3>PowerShell -enc Decoder</h3><p>Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.</p></a></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="../../index.html" style="margin-bottom:12px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lff-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lff-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lff-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lff-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lff-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lff-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+            <span>Lure<span class="brand-accent">flint</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:340px;margin:0 0 14px">
+            Free, 100% client-side static lure dissector for SOC analysts. Inspect HTML smuggling, weaponized <code>.svg</code> attachments, ClickFix fake-CAPTCHA payloads, and <code>.hta</code> files with zero execution and zero upload telemetry.
+          </p>
+          <span class="pill pill-safe">Zero-Upload • Inert AST • Offline QR</span>
+          <div class="footer-support"><a class="btn btn-donate btn-sm" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate via PayPal</span></a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Core Tools</h4>
+          <ul>
+            <li><a href="../../tools/clickfix-decoder/index.html">ClickFix Payload Decoder</a></li>
+            <li><a href="../../tools/svg-phishing-analyzer/index.html">SVG Phishing Analyzer</a></li>
+            <li><a href="../../tools/html-smuggling-extractor/index.html">HTML Smuggling Extractor</a></li>
+            <li><a href="../../tools/qr-code-decoder/index.html">Offline Phishing QR Decoder</a></li>
+            <li><a href="../../tools/hta-deobfuscator/index.html">HTA Static Deobfuscator</a></li>
+            <li><a href="../../tools/xor-brute-forcer/index.html">XOR Magic-Byte Brute Forcer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Knowledge Base</h4>
+          <ul>
+            <li><a href="../../guides/index.html">All 520+ Security Guides</a></li>
+            <li><a href="../../categories/clickfix-lures/index.html">ClickFix Lure Families</a></li>
+            <li><a href="../../categories/svg-phishing/index.html">SVG &amp; Quishing Vectors</a></li>
+            <li><a href="../../categories/html-smuggling/index.html">HTML Smuggling Primitives</a></li>
+            <li><a href="../../categories/detection-rules/index.html">YARA, Sigma &amp; KQL Rules</a></li>
+            <li><a href="../../samples/index.html">Safe Test Fixtures</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Governance</h4>
+          <ul>
+            <li><a href="../../about/index.html">About Lureflint</a></li>
+            <li><a href="../../methodology/index.html">Static Parsing Methodology</a></li>
+            <li><a href="../../editorial-policy/index.html">Editorial Policy</a></li>
+            <li><a href="../../privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="../../terms/index.html">Terms of Service</a></li>
+            <li><a href="../../cookie-policy/index.html">Cookie &amp; Ad Policy</a></li>
+            <li><a href="../../disclaimer/index.html">Defensive Use Disclaimer</a></li>
+            <li><a href="../../security/index.html">Security Policy</a></li>
+            <li><a href="../../contact/index.html">Contact</a></li>
+            <li><a href="../../sitemap/index.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lureflint Security Research. Built strictly for authorized defensive analysis and education. &middot; Developed by <a class="dev-credit" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">Xpert4Cyber</a></span>
+        <span><a href="../../faq/index.html">FAQ</a> &middot; <a href="../../changelog/index.html">Changelog</a> &middot; <a href="../../feed.xml">RSS Feed</a> &middot; <a href="../../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Percentage / Progress Go-To-Top Button -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top (0% scrolled)" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 58 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="lf-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="29" cy="29" r="25"/>
+      <circle class="ring-fill" cx="29" cy="29" r="25"/>
+    </svg>
+    <span class="scroll-top-inner">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+      <span class="scroll-pct">0%</span>
+    </span>
+  </button>
+
+  <script src="../../assets/js/crypto-utils.js" defer></script>
+  <script src="../../assets/js/qr-decoder.js" defer></script>
+  <script src="../../assets/js/dissector.js" defer></script>
+  <script src="../../assets/js/samples.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
+</body>
+</html>

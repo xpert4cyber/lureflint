@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Security Guides &amp; Playbooks (Page 5) | Lureflint</title>
+  <meta name="description" content="Page 5 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring SVG Glyph-Outlined Text Anti-OCR Phishing through Hardening SVG Handling with DOMPurify &amp; Safe XM">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lureflint.github.io/guides/page/5/">
+  <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://lureflint.github.io/feed.xml">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/icons/apple-touch-icon.png">
+  <meta property="og:site_name" content="Lureflint">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Security Guides &amp; Playbooks (Page 5) | Lureflint">
+  <meta property="og:description" content="Page 5 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring SVG Glyph-Outlined Text Anti-OCR Phishing through Hardening SVG Handling with DOMPurify &amp; Safe XM">
+  <meta property="og:url" content="https://lureflint.github.io/guides/page/5/">
+  <meta property="og:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Guides &amp; Playbooks (Page 5) | Lureflint">
+  <meta name="twitter:description" content="Page 5 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring SVG Glyph-Outlined Text Anti-OCR Phishing through Hardening SVG Handling with DOMPurify &amp; Safe XM">
+  <meta name="twitter:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lureflint.github.io/#org", "name": "Lureflint Security Research", "url": "https://lureflint.github.io/", "logo": {"@type": "ImageObject", "url": "https://lureflint.github.io/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://lureflint.github.io/#website", "url": "https://lureflint.github.io/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://lureflint.github.io/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://lureflint.github.io/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}]}</script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="../../../index.html" aria-label="Lureflint Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lfh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lfh-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lfh-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lfh-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lfh-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lfh-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+        <span>Lure<span class="brand-accent">flint</span></span>
+        <span class="brand-tag">Offline</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links"><li><a href="../../../index.html">Dissector</a></li><li><a href="../../../tools/index.html">Tools</a></li><li><a href="../../../guides/index.html" class="active">520+ Guides</a></li><li><a href="../../../samples/index.html">Samples</a></li><li><a href="../../../about/index.html">About</a></li><li><a href="../../../contact/index.html">Contact</a></li></ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-donate btn-sm header-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="../../../index.html#lure-workbench">Open Dissector</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="../../../index.html">Dissector</a><a href="../../../tools/index.html">Tools</a><a href="../../../guides/index.html">520+ Guides</a><a href="../../../samples/index.html">Samples</a><a href="../../../about/index.html">About</a><a href="../../../contact/index.html">Contact</a>
+    <a class="mobile-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support &amp; Donate (PayPal)</span></a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <section class="section"><div class="container">
+          <nav class="breadcrumbs"><a href="../../../index.html">Home</a> <span>/</span> <span>Guides (Page 5)</span></nav>
+          <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);margin:6px 0 10px">Static Threat &amp; Detection Knowledge Base</h1>
+          <p style="color:var(--text-secondary);max-width:740px;margin-bottom:18px">Explore 520 structured reference guides across ClickFix, weaponized SVG/quishing, HTML smuggling, LOLBins, obfuscation, magic bytes, YARA/Sigma/KQL rules, and SOC playbooks.</p>
+          <div class="filter-bar">
+            <label for="guide-search" class="sr-only">Search all guides</label>
+            <input type="search" id="guide-search" class="search-input" data-index-url="../../../assets/search-index.json" data-rel="../../../" placeholder="Search all 520 guides (e.g. Turnstile, foreignObject, CD001, mshta, XOR, KQL)...">
+            <span class="file-meta" id="guide-count" data-total="520 total guides (Page 5/22)">520 total guides (Page 5/22)</span>
+          </div>
+          <div class="cat-chips"><a class="cat-chip" href="../../../categories/clickfix-lures/index.html">ClickFix Lures (60)</a><a class="cat-chip" href="../../../categories/svg-phishing/index.html">Phishing SVG &amp; Quishing (60)</a><a class="cat-chip" href="../../../categories/html-smuggling/index.html">HTML Smuggling (60)</a><a class="cat-chip" href="../../../categories/lolbins-execution/index.html">LOLBins &amp; Execution (70)</a><a class="cat-chip" href="../../../categories/obfuscation-encoding/index.html">Obfuscation &amp; Encoding (60)</a><a class="cat-chip" href="../../../categories/file-magic-forensics/index.html">File Magic Bytes (60)</a><a class="cat-chip" href="../../../categories/detection-rules/index.html">Detection Rules (60)</a><a class="cat-chip" href="../../../categories/soc-playbooks/index.html">SOC Playbooks &amp; Defense (60)</a><a class="cat-chip" href="../../../categories/tool-comparisons/index.html">Guides &amp; Comparisons (30)</a></div>
+          <h2 class="sr-only">Guide Directory Results</h2>
+          <div class="grid-3" id="guide-grid"><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-split-path-text-phish/index.html" style="color:inherit">SVG Glyph-Outlined Text Anti-OCR Phishing</a></h3><p>Converting &#x27;Microsoft 365 Password Expired&#x27; text into vector curves blinds NLP email scanners. Details &lt;path&gt; text glyphs static parsing inside .svg files, Hu</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-unicode-bidir-filename/index.html" style="color:inherit">BiDi RLO Spoofing on Weaponized .svg Names</a></h3><p>Visual extension trickery misleads recipients into treating dangerous .svg attachments as harmless PDFs. Details U+202E RLO char static parsing inside .svg fi</p><div class="card-meta"><span>T1036.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-double-extension-pdf-svg/index.html" style="color:inherit">Double-Extension .pdf.svg Attachment Lures</a></h3><p>Windows hides known extensions by default, causing Q4_Sheet.pdf.svg to appear simply as Q4_Sheet.pdf. Details .pdf.svg / .docx.svg static parsing inside .svg </p><div class="card-meta"><span>T1036.007</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-invoice-remittance-kit/index.html" style="color:inherit">SVG Invoice Remittance Phishing Kit Profile</a></h3><p>Finance departments receive high volumes of legitimate PDFs, making disguised SVG invoices prime lures. Details SVG brand clone static parsing inside .svg fil</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-voicemail-audio-player/index.html" style="color:inherit">SVG Fake Voicemail Player Phishing Analysis</a></h3><p>Clicking &#x27;Play Voicemail&#x27; navigates to a credential harvester impersonating Teams or Cisco Unity. Details SVG play icon + JS static parsing inside .svg files,</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-microsoft-mfa-qr-kit/index.html" style="color:inherit">Microsoft 365 MFA Quishing SVG Template</a></h3><p>Pushing victims onto personal mobile phones moves the phishing click outside corporate EDR and proxy visibility. Details SVG + QR + urgency static parsing ins</p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-docusign-vector-signature/index.html" style="color:inherit">Fake DocuSign Vector Envelope SVG Lure</a></h3><p>Crisp SVG vector logos scale perfectly across retina displays without blurry screenshot artifacts. Details SVG + foreignObject static parsing inside .svg file</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-style-background-svg-uri/index.html" style="color:inherit">CSS background-image data:image/svg+xml Trick</a></h3><p>Nested CSS data URIs add another obfuscation hop around phishing graphics or tracking markers. Details background:url(data:...) static parsing inside .svg fil</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-script-href-external-js/index.html" style="color:inherit">SVG &lt;script href=&gt; External Loader Analysis</a></h3><p>SVG uses href/xlink:href rather than HTML&#x27;s src attribute, causing HTML-only parsers to miss remote script loads. Details &lt;script href=&#x27;https://&#x27;&gt; static pars</p><div class="card-meta"><span>T1059.007</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-base64-qr-webp-embedded/index.html" style="color:inherit">Embedded WebP QR Image Inside SVG Attachments</a></h3><p>Attackers rotate raster formats inside &lt;image&gt; tags to slip past PNG-only attachment rules. Details data:image/webp;base64 static parsing inside .svg files, M</p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-switch-language-evasion/index.html" style="color:inherit">SVG &lt;switch systemLanguage=&gt; Geo-Targeting</a></h3><p>Locale gating shows benign placeholder images to non-target sandboxes while exposing lures to victim regions. Details &lt;switch systemLanguage&gt; static parsing i</p><div class="card-meta"><span>T1480</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-clippath-hidden-phish-url/index.html" style="color:inherit">SVG Off-Canvas Text &amp; clipPath Staging</a></h3><p>Visual triage misses text placed outside the viewBox rectangle completely. Details x=&#x27;-9999&#x27; / clipPath static parsing inside .svg files, Parser / Analyst han</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-viewbox-zero-tiny-pixel/index.html" style="color:inherit">Zero-Size 1x1 SVG Phishing Wrapper Tricks</a></h3><p>A single invisible vector pixel can house a complete HTML smuggling payload without altering email appearance. Details width=&#x27;1&#x27; height=&#x27;1&#x27; static parsing ins</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-a-target-blank-opener/index.html" style="color:inherit">SVG Anchor target=&#x27;_blank&#x27; Tabnabbing Risk</a></h3><p>Combined with phishing interstitials, tabnabbing swaps the background tab to a lookalike SSO prompt. Details target=&#x27;_blank&#x27; static parsing inside .svg files,</p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-title-comment-brand-stuff/index.html" style="color:inherit">Bayesian Poisoning via SVG Comments</a></h3><p>Stuffing public-domain prose inside comments dilutes malicious token ratios for statistical spam filters. Details &lt;!-- random prose --&gt; static parsing inside </p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-xml-encoding-utf16-trap/index.html" style="color:inherit">UTF-16 / UTF-7 Encoded SVG Bypass Analysis</a></h3><p>Legacy ASCII email rules fail completely on valid UTF-16LE XML phishing attachments. Details encoding=&#x27;UTF-16&#x27; static parsing inside .svg files, XML / Email S</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-namespace-prefix-obf/index.html" style="color:inherit">Custom XML Namespace Prefix Evasion in SVG</a></h3><p>Binding the SVG namespace to a custom prefix produces valid executable markup that misses naive &#x27;&lt;script&#x27; checks. Details &lt;s:script&gt; static parsing inside .sv</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-entity-nested-data-uri/index.html" style="color:inherit">Multi-Layer Entity + Base64 SVG URI Smuggling</a></h3><p>Two-stage encoding turns simple onload attributes into unreadable numeric strings. Details &amp;#97;tob(...) static parsing inside .svg files, Browser SVG Viewer </p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-qr-quiet-zone-minimal/index.html" style="color:inherit">Zero-Quiet-Zone SVG QR Detection Challenges</a></h3><p>Adding a virtual quiet zone during static decoding recovers tightly cropped phishing QR codes. Details viewBox=21x21 static parsing inside .svg files, Local Q</p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-qr-rounded-dot-style/index.html" style="color:inherit">Rounded-Module / Circle SVG QR Code Analysis</a></h3><p>Designer-style circular QR codes evade simple rectangular module counters while remaining scannable on phones. Details &lt;circle cx cy r&gt; static parsing inside </p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-qr-color-gradient-fill/index.html" style="color:inherit">Gradient-Filled SVG QR Code Lure Inspection</a></h3><p>Colorful brand-matched QR codes fool users into trusting corporate authentication notices. Details fill=&#x27;url(#grad)&#x27; static parsing inside .svg files, Mobile </p><div class="card-meta"><span>T1566.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-pdf-embedded-attachment/index.html" style="color:inherit">SVG Hidden Inside PDF EmbeddedFiles Stream</a></h3><p>Storing phishing SVGs inside benign-looking PDFs slips past perimeter SVG-blocking policies. Details /EmbeddedFiles + .svg static parsing inside .svg files, P</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-zip-archive-lure-wrap/index.html" style="color:inherit">Weaponized .svg Inside Password-Protected ZIP</a></h3><p>Password-protected archives stop automated gateway scanners from seeing script tags inside the SVG. Details ZIP + .svg static parsing inside .svg files, Email</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">Phishing SVG &amp; Quishing</span><h3><a href="../../../posts/svg-sanitizer-dompurify-cfg/index.html" style="color:inherit">Hardening SVG Handling with DOMPurify &amp; Safe XML</a></h3><p>Treat SVG uploads as active code rather than passive images during architecture reviews. Details USE_PROFILES: svg static parsing inside .svg files, Web Engin</p><div class="card-meta"><span>T1059.007</span><span>Read &rarr;</span></div></article></div>
+          <nav class="pagination" aria-label="Pagination"><a class="page-link" href="../../../guides/index.html">1</a><a class="page-link" href="../../../guides/page/2/index.html">2</a><a class="page-link" href="../../../guides/page/3/index.html">3</a><a class="page-link" href="../../../guides/page/4/index.html">4</a><a class="page-link active" href="../../../guides/page/5/index.html">5</a><a class="page-link" href="../../../guides/page/6/index.html">6</a><a class="page-link" href="../../../guides/page/7/index.html">7</a><a class="page-link" href="../../../guides/page/8/index.html">8</a><a class="page-link" href="../../../guides/page/9/index.html">9</a><a class="page-link" href="../../../guides/page/10/index.html">10</a><a class="page-link" href="../../../guides/page/11/index.html">11</a><a class="page-link" href="../../../guides/page/12/index.html">12</a><a class="page-link" href="../../../guides/page/13/index.html">13</a><a class="page-link" href="../../../guides/page/14/index.html">14</a><a class="page-link" href="../../../guides/page/15/index.html">15</a><a class="page-link" href="../../../guides/page/16/index.html">16</a><a class="page-link" href="../../../guides/page/17/index.html">17</a><a class="page-link" href="../../../guides/page/18/index.html">18</a><a class="page-link" href="../../../guides/page/19/index.html">19</a><a class="page-link" href="../../../guides/page/20/index.html">20</a><a class="page-link" href="../../../guides/page/21/index.html">21</a><a class="page-link" href="../../../guides/page/22/index.html">22</a></nav>
+        </div></section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="../../../index.html" style="margin-bottom:12px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lff-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lff-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lff-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lff-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lff-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lff-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+            <span>Lure<span class="brand-accent">flint</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:340px;margin:0 0 14px">
+            Free, 100% client-side static lure dissector for SOC analysts. Inspect HTML smuggling, weaponized <code>.svg</code> attachments, ClickFix fake-CAPTCHA payloads, and <code>.hta</code> files with zero execution and zero upload telemetry.
+          </p>
+          <span class="pill pill-safe">Zero-Upload • Inert AST • Offline QR</span>
+          <div class="footer-support"><a class="btn btn-donate btn-sm" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate via PayPal</span></a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Core Tools</h4>
+          <ul>
+            <li><a href="../../../tools/clickfix-decoder/index.html">ClickFix Payload Decoder</a></li>
+            <li><a href="../../../tools/svg-phishing-analyzer/index.html">SVG Phishing Analyzer</a></li>
+            <li><a href="../../../tools/html-smuggling-extractor/index.html">HTML Smuggling Extractor</a></li>
+            <li><a href="../../../tools/qr-code-decoder/index.html">Offline Phishing QR Decoder</a></li>
+            <li><a href="../../../tools/hta-deobfuscator/index.html">HTA Static Deobfuscator</a></li>
+            <li><a href="../../../tools/xor-brute-forcer/index.html">XOR Magic-Byte Brute Forcer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Knowledge Base</h4>
+          <ul>
+            <li><a href="../../../guides/index.html">All 520+ Security Guides</a></li>
+            <li><a href="../../../categories/clickfix-lures/index.html">ClickFix Lure Families</a></li>
+            <li><a href="../../../categories/svg-phishing/index.html">SVG &amp; Quishing Vectors</a></li>
+            <li><a href="../../../categories/html-smuggling/index.html">HTML Smuggling Primitives</a></li>
+            <li><a href="../../../categories/detection-rules/index.html">YARA, Sigma &amp; KQL Rules</a></li>
+            <li><a href="../../../samples/index.html">Safe Test Fixtures</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Governance</h4>
+          <ul>
+            <li><a href="../../../about/index.html">About Lureflint</a></li>
+            <li><a href="../../../methodology/index.html">Static Parsing Methodology</a></li>
+            <li><a href="../../../editorial-policy/index.html">Editorial Policy</a></li>
+            <li><a href="../../../privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="../../../terms/index.html">Terms of Service</a></li>
+            <li><a href="../../../cookie-policy/index.html">Cookie &amp; Ad Policy</a></li>
+            <li><a href="../../../disclaimer/index.html">Defensive Use Disclaimer</a></li>
+            <li><a href="../../../security/index.html">Security Policy</a></li>
+            <li><a href="../../../contact/index.html">Contact</a></li>
+            <li><a href="../../../sitemap/index.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lureflint Security Research. Built strictly for authorized defensive analysis and education. &middot; Developed by <a class="dev-credit" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">Xpert4Cyber</a></span>
+        <span><a href="../../../faq/index.html">FAQ</a> &middot; <a href="../../../changelog/index.html">Changelog</a> &middot; <a href="../../../feed.xml">RSS Feed</a> &middot; <a href="../../../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Percentage / Progress Go-To-Top Button -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top (0% scrolled)" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 58 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="lf-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="29" cy="29" r="25"/>
+      <circle class="ring-fill" cx="29" cy="29" r="25"/>
+    </svg>
+    <span class="scroll-top-inner">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+      <span class="scroll-pct">0%</span>
+    </span>
+  </button>
+
+  <script src="../../../assets/js/app.js" defer></script>
+</body>
+</html>

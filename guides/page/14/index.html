@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Security Guides &amp; Playbooks (Page 14) | Lureflint</title>
+  <meta name="description" content="Page 14 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring Empty ZIP Archive End-of-Central-Directory (50 4B 05 06) through Mach-O Universal Fat / Java Cla">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lureflint.github.io/guides/page/14/">
+  <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://lureflint.github.io/feed.xml">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/icons/apple-touch-icon.png">
+  <meta property="og:site_name" content="Lureflint">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Security Guides &amp; Playbooks (Page 14) | Lureflint">
+  <meta property="og:description" content="Page 14 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring Empty ZIP Archive End-of-Central-Directory (50 4B 05 06) through Mach-O Universal Fat / Java Cla">
+  <meta property="og:url" content="https://lureflint.github.io/guides/page/14/">
+  <meta property="og:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Guides &amp; Playbooks (Page 14) | Lureflint">
+  <meta name="twitter:description" content="Page 14 of 22 in Lureflint&#x27;s 520-guide SOC library, featuring Empty ZIP Archive End-of-Central-Directory (50 4B 05 06) through Mach-O Universal Fat / Java Cla">
+  <meta name="twitter:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lureflint.github.io/#org", "name": "Lureflint Security Research", "url": "https://lureflint.github.io/", "logo": {"@type": "ImageObject", "url": "https://lureflint.github.io/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://lureflint.github.io/#website", "url": "https://lureflint.github.io/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://lureflint.github.io/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://lureflint.github.io/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}]}</script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="../../../index.html" aria-label="Lureflint Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lfh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lfh-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lfh-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lfh-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lfh-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lfh-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+        <span>Lure<span class="brand-accent">flint</span></span>
+        <span class="brand-tag">Offline</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links"><li><a href="../../../index.html">Dissector</a></li><li><a href="../../../tools/index.html">Tools</a></li><li><a href="../../../guides/index.html" class="active">520+ Guides</a></li><li><a href="../../../samples/index.html">Samples</a></li><li><a href="../../../about/index.html">About</a></li><li><a href="../../../contact/index.html">Contact</a></li></ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-donate btn-sm header-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="../../../index.html#lure-workbench">Open Dissector</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="../../../index.html">Dissector</a><a href="../../../tools/index.html">Tools</a><a href="../../../guides/index.html">520+ Guides</a><a href="../../../samples/index.html">Samples</a><a href="../../../about/index.html">About</a><a href="../../../contact/index.html">Contact</a>
+    <a class="mobile-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support &amp; Donate (PayPal)</span></a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <section class="section"><div class="container">
+          <nav class="breadcrumbs"><a href="../../../index.html">Home</a> <span>/</span> <span>Guides (Page 14)</span></nav>
+          <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);margin:6px 0 10px">Static Threat &amp; Detection Knowledge Base</h1>
+          <p style="color:var(--text-secondary);max-width:740px;margin-bottom:18px">Explore 520 structured reference guides across ClickFix, weaponized SVG/quishing, HTML smuggling, LOLBins, obfuscation, magic bytes, YARA/Sigma/KQL rules, and SOC playbooks.</p>
+          <div class="filter-bar">
+            <label for="guide-search" class="sr-only">Search all guides</label>
+            <input type="search" id="guide-search" class="search-input" data-index-url="../../../assets/search-index.json" data-rel="../../../" placeholder="Search all 520 guides (e.g. Turnstile, foreignObject, CD001, mshta, XOR, KQL)...">
+            <span class="file-meta" id="guide-count" data-total="520 total guides (Page 14/22)">520 total guides (Page 14/22)</span>
+          </div>
+          <div class="cat-chips"><a class="cat-chip" href="../../../categories/clickfix-lures/index.html">ClickFix Lures (60)</a><a class="cat-chip" href="../../../categories/svg-phishing/index.html">Phishing SVG &amp; Quishing (60)</a><a class="cat-chip" href="../../../categories/html-smuggling/index.html">HTML Smuggling (60)</a><a class="cat-chip" href="../../../categories/lolbins-execution/index.html">LOLBins &amp; Execution (70)</a><a class="cat-chip" href="../../../categories/obfuscation-encoding/index.html">Obfuscation &amp; Encoding (60)</a><a class="cat-chip" href="../../../categories/file-magic-forensics/index.html">File Magic Bytes (60)</a><a class="cat-chip" href="../../../categories/detection-rules/index.html">Detection Rules (60)</a><a class="cat-chip" href="../../../categories/soc-playbooks/index.html">SOC Playbooks &amp; Defense (60)</a><a class="cat-chip" href="../../../categories/tool-comparisons/index.html">Guides &amp; Comparisons (30)</a></div>
+          <h2 class="sr-only">Guide Directory Results</h2>
+          <div class="grid-3" id="guide-grid"><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-zip-empty-eocd/index.html" style="color:inherit">Empty ZIP Archive End-of-Central-Directory (50 4B 05 06)</a></h3><p>Truncated or polyglot payloads sometimes omit standard local headers. Lists hex signature 50 4B 05 06 at offset 0x0000 for .zip smuggling triage.</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-rar5-archive/index.html" style="color:inherit">RAR v5 Archive Magic Bytes (52 61 72 21 1A 07 01 00)</a></h3><p>RAR5 supports strong AES-256 header encryption used to blind email scanners. Lists hex signature 52 61 72 21 1A 07 01 00 at offset 0x0000 for .rar smuggling t</p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-rar4-archive/index.html" style="color:inherit">RAR v4 Archive Magic Bytes (52 61 72 21 1A 07 00)</a></h3><p>Still widely produced by older packer tooling in phishing campaigns. Lists hex signature 52 61 72 21 1A 07 00 at offset 0x0000 for .rar smuggling triage.</p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-7z-archive/index.html" style="color:inherit">7-Zip Archive Magic Bytes (37 7A BC AF 27 1C)</a></h3><p>Compact LZMA compression fits multi-stage DLL loaders inside tiny HTML files. Lists hex signature 37 7A BC AF 27 1C at offset 0x0000 for .7z smuggling triage.</p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-gzip-1f8b/index.html" style="color:inherit">GZIP Stream / .svgz Signature (1F 8B 08)</a></h3><p>Spotting H4sI in Base64 literals instantly signals GZIP-compressed content. Lists hex signature 1F 8B 08 at offset 0x0000 for .gz / .svgz smuggling triage.</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-bzip2-425a68/index.html" style="color:inherit">BZIP2 Compressed Stream (42 5A 68)</a></h3><p>Occasionally wraps Linux ELF payloads delivered in ClickFix lures. Lists hex signature 42 5A 68 at offset 0x0000 for .bz2 smuggling triage.</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-xz-compressed/index.html" style="color:inherit">XZ Compressed Stream (FD 37 7A 58 5A 00)</a></h3><p>Always verify decompression limits to prevent zip-bomb memory exhaustion. Lists hex signature FD 37 7A 58 5A 00 at offset 0x0000 for .xz smuggling triage.</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-zstd-frame/index.html" style="color:inherit">Zstandard (ZSTD) Frame Magic (28 B5 2F FD)</a></h3><p>Standard legacy AV signatures rarely unpack ZSTD automatically. Lists hex signature 28 B5 2F FD at offset 0x0000 for .zst smuggling triage.</p><div class="card-meta"><span>T1027</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-cab-mscf/index.html" style="color:inherit">Microsoft Cabinet (.cab) Signature (4D 53 43 46)</a></h3><p>Historically abused to deliver signed/unsigned DLL side-loading bundles. Lists hex signature 4D 53 43 46 at offset 0x0000 for .cab smuggling triage.</p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-iso-9660-cd001/index.html" style="color:inherit">ISO-9660 Disk Image Signature (CD001 @ 0x8001)</a></h3><p>Probing 0x8001, 0x8801, and 0x9001 detects ISO smuggling even when disguised as .img. Lists hex signature 43 44 30 30 31 at offset 0x8001 / 0x8801 / 0x9001 fo</p><div class="card-meta"><span>T1553.005</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-udf-bea01/index.html" style="color:inherit">UDF Disk Image Volume Descriptor (BEA01)</a></h3><p>Some attackers format .img files with UDF instead of ISO-9660 to dodge CD001 rules. Lists hex signature 42 45 41 30 31 at offset 0x8001 for .iso / .img / .udf</p><div class="card-meta"><span>T1553.005</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-vhd-conectix/index.html" style="color:inherit">Microsoft VHD Disk Image Footer/Header (conectix)</a></h3><p>Double-clicking .vhd mounts payloads directly inside Windows Explorer. Lists hex signature 63 6F 6E 65 63 74 69 78 at offset 0x0000 / EOF-512 for .vhd smuggli</p><div class="card-meta"><span>T1553.005</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-vhdx-file/index.html" style="color:inherit">Microsoft VHDX Disk Image Signature (vhdxfile)</a></h3><p>Modern replacement for VHD that mounts natively on Windows 10/11. Lists hex signature 76 68 64 78 66 69 6C 65 at offset 0x0000 for .vhdx smuggling triage.</p><div class="card-meta"><span>T1553.005</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-wim-mswim/index.html" style="color:inherit">Microsoft WIM Image Signature (MSWIM)</a></h3><p>Can store complete executable directory trees cleanly inside a single blob. Lists hex signature 4D 53 57 49 4D 00 00 00 at offset 0x0000 for .wim smuggling tr</p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-lnk-shelllink/index.html" style="color:inherit">Windows Shortcut (.lnk) ShellLink Signature</a></h3><p>LNK files inside smuggled ZIP/ISO containers remain a top initial-access trigger. Lists hex signature 4C 00 00 00 01 14 02 00 at offset 0x0000 for .lnk smuggl</p><div class="card-meta"><span>T1204.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-ole2-cfb-msi/index.html" style="color:inherit">OLE2 / CFB (MSI, Legacy DOC/XLS) Magic Bytes</a></h3><p>MSI packages disguised inside HTML smuggling pages bypass macro blocks entirely. Lists hex signature D0 CF 11 E0 A1 B1 1A E1 at offset 0x0000 for .msi / .doc </p><div class="card-meta"><span>T1218.007</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-onenote-guid/index.html" style="color:inherit">Microsoft OneNote Section (.one) Magic GUID</a></h3><p>OneNote containers bypass classic Office VBA policies cleanly. Lists hex signature E4 52 5C 7B 8C D8 A7 4D at offset 0x0000 for .one smuggling triage.</p><div class="card-meta"><span>T1204.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-chm-itsf/index.html" style="color:inherit">Compiled HTML Help (.chm) Signature (ITSF)</a></h3><p>Inspect internal HTML topics offline without invoking Windows Help Viewer. Lists hex signature 49 54 53 46 at offset 0x0000 for .chm smuggling triage.</p><div class="card-meta"><span>T1218.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-pdf-25504446/index.html" style="color:inherit">PDF Document Magic Header (%PDF-)</a></h3><p>Note PDF readers tolerate %PDF- anywhere within the first 1,024 bytes — watch polyglots. Lists hex signature 25 50 44 46 2D at offset 0x0000 for .pdf smugglin</p><div class="card-meta"><span>T1566.001</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-rtf-7b5c727466/index.html" style="color:inherit">Rich Text Format (RTF) Magic Header</a></h3><p>Attack kits sometimes rename RTF payloads as .doc to trick analysts. Lists hex signature 7B 5C 72 74 66 at offset 0x0000 for .rtf smuggling triage.</p><div class="card-meta"><span>T1204.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-elf-7f454c46/index.html" style="color:inherit">Linux / Unix ELF Binary Magic (7F 45 4C 46)</a></h3><p>Checking byte 4 distinguishes 32-bit (0x01) vs 64-bit (0x02) Linux binaries. Lists hex signature 7F 45 4C 46 at offset 0x0000 for .elf / (none) smuggling tria</p><div class="card-meta"><span>T1059.004</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-macho-64/index.html" style="color:inherit">macOS Mach-O 64-bit Magic (CF FA ED FE)</a></h3><p>Cross-check against Apple Silicon ARM64 vs x86_64 CPU type fields. Lists hex signature CF FA ED FE at offset 0x0000 for .macho / (none) smuggling triage.</p><div class="card-meta"><span>T1059.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-macho-32/index.html" style="color:inherit">macOS Mach-O 32-bit Magic (CE FA ED FE)</a></h3><p>Rare on modern macOS except in specialized multi-arch tooling. Lists hex signature CE FA ED FE at offset 0x0000 for .macho smuggling triage.</p><div class="card-meta"><span>T1059.002</span><span>Read &rarr;</span></div></article><article class="card guide-card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">File Magic Bytes</span><h3><a href="../../../posts/magic-macho-fat-java/index.html" style="color:inherit">Mach-O Universal Fat / Java Class (CA FE BA BE)</a></h3><p>Common in cross-architecture macOS infostealers (ARM64 + x86_64 universal binaries). Lists hex signature CA FE BA BE at offset 0x0000 for .class / fat binary </p><div class="card-meta"><span>T1027.006</span><span>Read &rarr;</span></div></article></div>
+          <nav class="pagination" aria-label="Pagination"><a class="page-link" href="../../../guides/index.html">1</a><a class="page-link" href="../../../guides/page/2/index.html">2</a><a class="page-link" href="../../../guides/page/3/index.html">3</a><a class="page-link" href="../../../guides/page/4/index.html">4</a><a class="page-link" href="../../../guides/page/5/index.html">5</a><a class="page-link" href="../../../guides/page/6/index.html">6</a><a class="page-link" href="../../../guides/page/7/index.html">7</a><a class="page-link" href="../../../guides/page/8/index.html">8</a><a class="page-link" href="../../../guides/page/9/index.html">9</a><a class="page-link" href="../../../guides/page/10/index.html">10</a><a class="page-link" href="../../../guides/page/11/index.html">11</a><a class="page-link" href="../../../guides/page/12/index.html">12</a><a class="page-link" href="../../../guides/page/13/index.html">13</a><a class="page-link active" href="../../../guides/page/14/index.html">14</a><a class="page-link" href="../../../guides/page/15/index.html">15</a><a class="page-link" href="../../../guides/page/16/index.html">16</a><a class="page-link" href="../../../guides/page/17/index.html">17</a><a class="page-link" href="../../../guides/page/18/index.html">18</a><a class="page-link" href="../../../guides/page/19/index.html">19</a><a class="page-link" href="../../../guides/page/20/index.html">20</a><a class="page-link" href="../../../guides/page/21/index.html">21</a><a class="page-link" href="../../../guides/page/22/index.html">22</a></nav>
+        </div></section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="../../../index.html" style="margin-bottom:12px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lff-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lff-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lff-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lff-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lff-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lff-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+            <span>Lure<span class="brand-accent">flint</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:340px;margin:0 0 14px">
+            Free, 100% client-side static lure dissector for SOC analysts. Inspect HTML smuggling, weaponized <code>.svg</code> attachments, ClickFix fake-CAPTCHA payloads, and <code>.hta</code> files with zero execution and zero upload telemetry.
+          </p>
+          <span class="pill pill-safe">Zero-Upload • Inert AST • Offline QR</span>
+          <div class="footer-support"><a class="btn btn-donate btn-sm" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate via PayPal</span></a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Core Tools</h4>
+          <ul>
+            <li><a href="../../../tools/clickfix-decoder/index.html">ClickFix Payload Decoder</a></li>
+            <li><a href="../../../tools/svg-phishing-analyzer/index.html">SVG Phishing Analyzer</a></li>
+            <li><a href="../../../tools/html-smuggling-extractor/index.html">HTML Smuggling Extractor</a></li>
+            <li><a href="../../../tools/qr-code-decoder/index.html">Offline Phishing QR Decoder</a></li>
+            <li><a href="../../../tools/hta-deobfuscator/index.html">HTA Static Deobfuscator</a></li>
+            <li><a href="../../../tools/xor-brute-forcer/index.html">XOR Magic-Byte Brute Forcer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Knowledge Base</h4>
+          <ul>
+            <li><a href="../../../guides/index.html">All 520+ Security Guides</a></li>
+            <li><a href="../../../categories/clickfix-lures/index.html">ClickFix Lure Families</a></li>
+            <li><a href="../../../categories/svg-phishing/index.html">SVG &amp; Quishing Vectors</a></li>
+            <li><a href="../../../categories/html-smuggling/index.html">HTML Smuggling Primitives</a></li>
+            <li><a href="../../../categories/detection-rules/index.html">YARA, Sigma &amp; KQL Rules</a></li>
+            <li><a href="../../../samples/index.html">Safe Test Fixtures</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Governance</h4>
+          <ul>
+            <li><a href="../../../about/index.html">About Lureflint</a></li>
+            <li><a href="../../../methodology/index.html">Static Parsing Methodology</a></li>
+            <li><a href="../../../editorial-policy/index.html">Editorial Policy</a></li>
+            <li><a href="../../../privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="../../../terms/index.html">Terms of Service</a></li>
+            <li><a href="../../../cookie-policy/index.html">Cookie &amp; Ad Policy</a></li>
+            <li><a href="../../../disclaimer/index.html">Defensive Use Disclaimer</a></li>
+            <li><a href="../../../security/index.html">Security Policy</a></li>
+            <li><a href="../../../contact/index.html">Contact</a></li>
+            <li><a href="../../../sitemap/index.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lureflint Security Research. Built strictly for authorized defensive analysis and education. &middot; Developed by <a class="dev-credit" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">Xpert4Cyber</a></span>
+        <span><a href="../../../faq/index.html">FAQ</a> &middot; <a href="../../../changelog/index.html">Changelog</a> &middot; <a href="../../../feed.xml">RSS Feed</a> &middot; <a href="../../../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Percentage / Progress Go-To-Top Button -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top (0% scrolled)" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 58 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="lf-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="29" cy="29" r="25"/>
+      <circle class="ring-fill" cx="29" cy="29" r="25"/>
+    </svg>
+    <span class="scroll-top-inner">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+      <span class="scroll-pct">0%</span>
+    </span>
+  </button>
+
+  <script src="../../../assets/js/app.js" defer></script>
+</body>
+</html>

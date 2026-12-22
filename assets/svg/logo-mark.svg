@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lureflint Logo">
+  <defs>
+    <linearGradient id="lf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/>
+      <stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lf-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="lf-facet-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lf-facet-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="lf-lure" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lf-bg)" stroke="url(#lf-stroke)" stroke-width="2"/>
+  <!-- Incoming opaque lure beam -->
+  <path d="M9 36 L27 32" stroke="url(#lf-lure)" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <!-- Refracted clean IOC spectrum rays -->
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <!-- Faceted Flint Prism Crystal -->
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lf-facet-l)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lf-facet-r)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.65"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.88"/>
+  <!-- Razor spark core -->
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc" opacity="0.95"/>
+</svg>

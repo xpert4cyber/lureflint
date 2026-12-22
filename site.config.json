@@ -1,0 +1,40 @@
+{
+  "brandName": "Lureflint",
+  "tagline": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector",
+  "shortTagline": "Offline Static Lure Dissector",
+  "domain": "https://lureflint.github.io",
+  "basePath": "",
+  "repoUrl": "https://github.com/lureflint/lureflint.github.io",
+  "contactEmail": "xpert4cyber@gmail.com",
+  "securityEmail": "xpert4cyber@gmail.com",
+  "formsubmitAction": "https://formsubmit.co/xpert4cyber@gmail.com",
+  "authorName": "Lureflint Threat Research Team",
+  "authorRole": "SOC Detection Engineering & Static Malware Analysis",
+  "organizationName": "Lureflint Security Research",
+  "foundingDate": "2026-12-01",
+  "lastUpdated": "2026-12-23",
+  "language": "en",
+  "locale": "en_US",
+  "themeColor": "#060a12",
+  "accentColor": "#22d3ee",
+  "adsensePublisherId": "",
+  "adsenseEnabled": false,
+  "adsenseSlots": {
+    "homeBelowTool": "",
+    "guideTop": "",
+    "guideMid": "",
+    "guideSidebar": "",
+    "hubInline": ""
+  },
+  "analyticsId": "",
+  "indexNowKey": "lureflint-indexnow-key-replace-before-live",
+  "donateUrl": "https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G",
+  "developerName": "Xpert4Cyber",
+  "developerUrl": "https://github.com/xpert4cyber",
+  "rolloutWave": "all",
+  "postsPerHubPage": 24,
+  "social": {
+    "github": "https://github.com/lureflint",
+    "x": ""
+  }
+}

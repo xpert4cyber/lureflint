@@ -1,0 +1,40 @@
+# Lureflint robots.txt — Search & AI Search Crawler Access Policy
+User-agent: Googlebot
+Allow: /
+Disallow: /build/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /build/
+
+User-agent: Applebot
+Allow: /
+Disallow: /build/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /build/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /build/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /build/
+
+# Optional model-training crawler controls (uncomment if you prefer opting out of training only):
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: ClaudeBot
+# Disallow: /
+# User-agent: Google-Extended
+# Disallow: /
+# User-agent: CCBot
+# Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /build/
+
+Sitemap: https://lureflint.github.io/sitemap.xml

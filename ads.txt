@@ -1,0 +1,2 @@
+# Replace with your real Google AdSense publisher ID before applying / going live:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

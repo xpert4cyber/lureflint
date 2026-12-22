@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Lureflint — Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector">
+  <defs>
+    <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="55%" stop-color="#0b1326"/>
+      <stop offset="100%" stop-color="#071525"/>
+    </linearGradient>
+    <radialGradient id="og-glow-c" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-glow-r" cx="20%" cy="85%" r="35%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="og-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e2d4a" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <rect width="1200" height="630" fill="url(#og-grid)"/>
+  <rect width="1200" height="630" fill="url(#og-glow-c)"/>
+  <rect width="1200" height="630" fill="url(#og-glow-r)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="28" fill="none" stroke="#1e3256" stroke-width="2"/>
+  <!-- Left brand & headline -->
+  <g transform="translate(88, 128)">
+    <rect x="0" y="0" width="76" height="76" rx="18" fill="#0d172a" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.7"/>
+    <line x1="11" y1="43" x2="32" y2="38" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+    <line x1="46" y1="32" x2="65" y2="22" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="47" y1="38" x2="66" y2="38" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="46" y1="44" x2="65" y2="54" stroke="#818cf8" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="38,14 54,38 38,62 22,38" fill="#0b1222" stroke="#22d3ee" stroke-width="2"/>
+    <polygon points="38,14 38,38 22,38" fill="#22d3ee"/>
+    <polygon points="38,14 54,38 38,38" fill="#6366f1"/>
+    <polygon points="22,38 38,38 38,62" fill="#0891b2"/>
+    <polygon points="38,38 54,38 38,62" fill="#1e3a5f"/>
+    <polygon points="38,31 43,38 38,45 33,38" fill="#f8fafc"/>
+    <text x="98" y="52" fill="#f1f5f9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Lure<tspan fill="#22d3ee">flint</tspan></text>
+  </g>
+  <text x="88" y="294" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Static Lure Dissector</text>
+  <text x="88" y="352" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="500">HTML Smuggling • Phishing .svg • ClickFix • .hta</text>
+  <text x="88" y="396" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22">100% Client-Side • Zero Execution • Zero Upload Telemetry</text>
+  <!-- Feature chips -->
+  <g transform="translate(88, 448)">
+    <rect x="0" y="0" width="210" height="48" rx="24" fill="#0f1d35" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="105" y="31" text-anchor="middle" fill="#67e8f9" font-family="Consolas, monospace" font-size="18" font-weight="600">ClickFix + PS/MSHTA</text>
+    <rect x="226" y="0" width="200" height="48" rx="24" fill="#0f1d35" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="326" y="31" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="18" font-weight="600">Local SVG QR Decode</text>
+    <rect x="442" y="0" width="220" height="48" rx="24" fill="#0f1d35" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="552" y="31" text-anchor="middle" fill="#fcd34d" font-family="Consolas, monospace" font-size="18" font-weight="600">XOR + Magic + SHA256</text>
+  </g>
+  <!-- Right prism schematic -->
+  <g transform="translate(910, 315)">
+    <circle r="175" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <circle r="128" fill="none" stroke="#6366f1" stroke-opacity="0.28" stroke-width="1.5"/>
+    <line x1="-175" y1="32" x2="-48" y2="0" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+    <line x1="48" y1="-22" x2="178" y2="-88" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+    <line x1="56" y1="0" x2="188" y2="0" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+    <line x1="48" y1="22" x2="178" y2="88" stroke="#818cf8" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="0,-108 72,0 0,108 -72,0" fill="#0c1830" stroke="#22d3ee" stroke-width="3"/>
+    <polygon points="0,-108 0,0 -72,0" fill="#22d3ee" opacity="0.88"/>
+    <polygon points="0,-108 72,0 0,0" fill="#6366f1" opacity="0.84"/>
+    <polygon points="-72,0 0,0 0,108" fill="#0891b2" opacity="0.62"/>
+    <polygon points="0,0 72,0 0,108" fill="#1e3a5f" opacity="0.9"/>
+    <polygon points="0,-32 24,0 0,32 -24,0" fill="#f8fafc" opacity="0.96"/>
+  </g>
+</svg>

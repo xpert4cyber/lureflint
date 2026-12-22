@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Lureflint — Static Phishing &amp; Lure Analysis Guides</title>
+    <link>https://lureflint.github.io/</link>
+    <description>Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector</description>
+    <language>en-us</language>
+    <item>
+      <title>Fake Cloudflare Turnstile ClickFix Lure</title>
+      <link>https://lureflint.github.io/posts/clickfix-cloudflare-turnstile-spoof/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-cloudflare-turnstile-spoof/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Attackers clone Turnstile checkboxes and swap verification success with a three-step Run dialog prompt carrying PowerShell or MSHTA stages. Covers navigator.c</description>
+    </item>
+    <item>
+      <title>Hidden Payloads Inside SVG &lt;desc&gt;/&lt;metadata&gt;</title>
+      <link>https://lureflint.github.io/posts/svg-desc-metadata-payload/</link>
+      <guid>https://lureflint.github.io/posts/svg-desc-metadata-payload/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Non-rendering metadata nodes hide large smuggled payloads cleanly without distorting the visible lure image. Details &lt;desc&gt; / &lt;metadata&gt; static parsing inside</description>
+    </item>
+    <item>
+      <title>Custom-Alphabet Base64 Smuggling Analysis</title>
+      <link>https://lureflint.github.io/posts/smuggling-custom-alphabet-b64/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-custom-alphabet-b64/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Replacing standard Base64 padding and character order defeats automated atob() scanners. Walks through replace/map alphabet extraction, magic-byte checks, SHA</description>
+    </item>
+    <item>
+      <title>Windows Terminal (wt.exe) Launch Proxy</title>
+      <link>https://lureflint.github.io/posts/lolbin-wt-exe-terminal/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-wt-exe-terminal/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>Modern Windows 11 systems ship wt.exe as default terminal host, shifting classic lineage patterns. Documents wt.exe abused flag wt.exe -w 0 cmd /c on Windows </description>
+    </item>
+    <item>
+      <title>Embedded zlib/pako Inflate Helpers in HTML</title>
+      <link>https://lureflint.github.io/posts/obf-gzip-deflate-js-inflate/</link>
+      <guid>https://lureflint.github.io/posts/obf-gzip-deflate-js-inflate/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Deflated payloads bypass raw-byte magic scans until inflated offline. Explains static reversal of inflateRaw / pako (Compression) safely with zero eval() exec</description>
+    </item>
+    <item>
+      <title>YARA Rule: SVG SMIL Animation Event Triggers</title>
+      <link>https://lureflint.github.io/posts/det-yara-svg-smil-onbegin/</link>
+      <guid>https://lureflint.github.io/posts/det-yara-svg-smil-onbegin/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Detection Rules</category>
+      <description>Useful on web upload pipelines accepting user SVG avatars or diagrams. Ready-to-tune YARA rule for Mail / Upload targeting T1059.007 with false-positive notes</description>
+    </item>
+    <item>
+      <title>Strict Content-Security-Policy (CSP) Against XSS/SVG</title>
+      <link>https://lureflint.github.io/posts/pb-csp-headers-defensive/</link>
+      <guid>https://lureflint.github.io/posts/pb-csp-headers-defensive/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>SOC Playbooks &amp; Defense</category>
+      <description>Add frame-ancestors 'none' to neutralize clickjacking overlays simultaneously. Actionable AppSec Hardening procedure (HTTP Headers) mapped to T1059.007 for Ti</description>
+    </item>
+    <item>
+      <title>Fake reCAPTCHA v2 Checkbox ClickFix Analysis</title>
+      <link>https://lureflint.github.io/posts/clickfix-google-recaptcha-v2-fake/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-google-recaptcha-v2-fake/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Legitimate reCAPTCHA v2 loads inside a cross-origin google.com iframe and never instructs users to press Win+R or paste shell strings. Covers navigator.clipbo</description>
+    </item>
+    <item>
+      <title>HTML Smuggling Blob Inside Standalone .svg</title>
+      <link>https://lureflint.github.io/posts/svg-html-smuggling-blob/</link>
+      <guid>https://lureflint.github.io/posts/svg-html-smuggling-blob/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Modern phishing campaigns move classic HTML smuggling wholesale into .svg files to dodge .html attachment quarantines. Details new Blob() in SVG static parsin</description>
+    </item>
+    <item>
+      <title>Declared MIME vs Magic-Byte Mismatch Detection</title>
+      <link>https://lureflint.github.io/posts/smuggling-mime-type-mismatch/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-mime-type-mismatch/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Declaring benign image or PDF MIME types hides malicious archives from simplistic JS inspection. Walks through image/png -&gt; MZ/ZIP extraction, magic-byte chec</description>
+    </item>
+    <item>
+      <title>explorer.exe Proxy Launching Payloads</title>
+      <link>https://lureflint.github.io/posts/lolbin-explorer-exe-spawn/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-explorer-exe-spawn/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>Win+R executes commands with explorer.exe as direct parent process. Documents explorer.exe abused flag explorer.exe /root,... on Windows with EDR hunting and </description>
+    </item>
+    <item>
+      <title>Decimal / Hex / Octal Obfuscated IPv4 URLs</title>
+      <link>https://lureflint.github.io/posts/obf-ip-decimal-octal-hex/</link>
+      <guid>https://lureflint.github.io/posts/obf-ip-decimal-octal-hex/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Browsers normalize numeric IP hosts transparently while simple regexes miss them. Explains static reversal of http://3232235777/ (URL Obfuscation) safely with</description>
+    </item>
+    <item>
+      <title>YARA Rule: High-Density SVG Vector QR Modules</title>
+      <link>https://lureflint.github.io/posts/det-yara-svg-vector-qr-density/</link>
+      <guid>https://lureflint.github.io/posts/det-yara-svg-vector-qr-density/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Detection Rules</category>
+      <description>High &lt;rect&gt; counts correlate strongly with vector-encoded quishing QR matrices. Ready-to-tune YARA rule for Email Gateway targeting T1566.002 with false-posit</description>
+    </item>
+    <item>
+      <title>Securing User-Uploaded .svg Assets on Web Platforms</title>
+      <link>https://lureflint.github.io/posts/pb-svg-upload-security/</link>
+      <guid>https://lureflint.github.io/posts/pb-svg-upload-security/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>SOC Playbooks &amp; Defense</category>
+      <description>Eliminates stored XSS and phishing-page hosting on corporate domains completely. Actionable AppSec Hardening procedure (Storage / CDN) mapped to T1059.007 for</description>
+    </item>
+    <item>
+      <title>Fake Chrome Missing Font ClickFix Dissection</title>
+      <link>https://lureflint.github.io/posts/clickfix-chrome-font-error-lure/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-chrome-font-error-lure/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Operators intentionally render blurred text over business documents so victims believe a local font patch command will restore readability. Covers document.ex</description>
+    </item>
+    <item>
+      <title>Dynamic createElementNS DOM Construction in SVG</title>
+      <link>https://lureflint.github.io/posts/svg-createelementns-drop/</link>
+      <guid>https://lureflint.github.io/posts/svg-createelementns-drop/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Dynamically creating XHTML anchors avoids static &lt;a&gt; tags inside raw SVG XML. Details document.createElementNS static parsing inside .svg files, Browser SVG V</description>
+    </item>
+    <item>
+      <title>Hex-Encoded HTML Smuggling Payload Extraction</title>
+      <link>https://lureflint.github.io/posts/smuggling-hex-string-decoder/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-hex-string-decoder/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Hex encoding doubles payload size yet eliminates recognizable Base64 prefixes such as TVqQ or UEsD. Walks through match(/.{1,2}/g) extraction, magic-byte chec</description>
+    </item>
+    <item>
+      <title>mmc.exe GrimResource .msc Abuse Analysis</title>
+      <link>https://lureflint.github.io/posts/lolbin-mmc-exe-grimresource/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-mmc-exe-grimresource/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>GrimResource abuses legacy apds.dll XSS inside MSC StringTable XML entries. Documents mmc.exe abused flag mmc.exe file.msc on Windows with EDR hunting and har</description>
+    </item>
+    <item>
+      <title>URL Userinfo (@) Authority Spoofing Trick</title>
+      <link>https://lureflint.github.io/posts/obf-url-userinfo-at-trick/</link>
+      <guid>https://lureflint.github.io/posts/obf-url-userinfo-at-trick/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Everything before @ is treated as username info, never the destination hostname. Explains static reversal of https://trusted.com@evil.invalid (URL Obfuscation</description>
+    </item>
+    <item>
+      <title>YARA Rule: Embedded Base64 MZ Executable (TVqQ)</title>
+      <link>https://lureflint.github.io/posts/det-yara-base64-mz-prefix/</link>
+      <guid>https://lureflint.github.io/posts/det-yara-base64-mz-prefix/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Detection Rules</category>
+      <description>TVqQAAMAAAAE maps reliably to standard Windows PE DOS headers. Ready-to-tune YARA rule for Mail / Memory targeting T1027.006 with false-positive notes.</description>
+    </item>
+    <item>
+      <title>SPF, DKIM, DMARC &amp; ARC Header Correlation Triage</title>
+      <link>https://lureflint.github.io/posts/pb-email-spf-dkim-dmarc/</link>
+      <guid>https://lureflint.github.io/posts/pb-email-spf-dkim-dmarc/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>SOC Playbooks &amp; Defense</category>
+      <description>Inspect Received hops and X-Originating-IP for unusual sender geographies. Actionable Email Forensics procedure (SMTP Headers) mapped to T1566.001 for Tier-1/</description>
+    </item>
+    <item>
+      <title>Fake Microsoft Edge Update ClickFix Payload</title>
+      <link>https://lureflint.github.io/posts/clickfix-edge-browser-update-fix/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-edge-browser-update-fix/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Edge updates happen silently through Windows Update or edge://settings/help; never via pasted Win+R commands from web pages. Covers navigator.clipboard.writeT</description>
+    </item>
+    <item>
+      <title>SVG Fragment (#email) Auto-Fill Phishing</title>
+      <link>https://lureflint.github.io/posts/svg-window-location-fragment/</link>
+      <guid>https://lureflint.github.io/posts/svg-window-location-fragment/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Victims receive personalized phishing forms pre-filled with their corporate email parsed from the URL fragment. Details location.hash static parsing inside .s</description>
+    </item>
+    <item>
+      <title>Decimal Byte-Array Smuggling Inspection</title>
+      <link>https://lureflint.github.io/posts/smuggling-decimal-byte-array/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-decimal-byte-array/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Raw decimal arrays look innocuous in minified code until mapped back to hex bytes. Walks through [77,90,144,0,3,...] extraction, magic-byte checks, SHA-256 pi</description>
+    </item>
+    <item>
+      <title>finger.exe Abused as Minimal Network Fetcher</title>
+      <link>https://lureflint.github.io/posts/lolbin-finger-exe-c2/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-finger-exe-c2/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>TCP port 79 receives far less firewall scrutiny than PowerShell HTTP downloads. Documents finger.exe abused flag finger user@host on Windows with EDR hunting </description>
+    </item>
+    <item>
+      <title>IDN / Punycode (xn--) Homograph Domains</title>
+      <link>https://lureflint.github.io/posts/obf-punycode-xn-domains/</link>
+      <guid>https://lureflint.github.io/posts/obf-punycode-xn-domains/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Internationalized domain names spoof Latin brands visually in browser address bars. Explains static reversal of xn--pple-43d.com (URL Obfuscation) safely with</description>
+    </item>
+    <item>
+      <title>YARA Rule: Embedded Base64 ZIP Archive (UEsDB)</title>
+      <link>https://lureflint.github.io/posts/det-yara-base64-zip-prefix/</link>
+      <guid>https://lureflint.github.io/posts/det-yara-base64-zip-prefix/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Detection Rules</category>
+      <description>Many OOXML/ZIP smuggling lures expose UEsDB directly inside JS literals. Ready-to-tune YARA rule for Email Gateway targeting T1027.006 with false-positive not</description>
+    </item>
+    <item>
+      <title>Reading ARC Headers on Forwarded Phishing Reports</title>
+      <link>https://lureflint.github.io/posts/pb-email-arc-forwarding/</link>
+      <guid>https://lureflint.github.io/posts/pb-email-arc-forwarding/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>SOC Playbooks &amp; Defense</category>
+      <description>Essential when analyzing user-reported .eml bundles forwarded internally. Actionable Email Forensics procedure (SMTP Headers) mapped to T1566.001 for Tier-1/T</description>
+    </item>
+    <item>
+      <title>Fake Firefox Certificate Error ClickFix</title>
+      <link>https://lureflint.github.io/posts/clickfix-firefox-root-cert-fix/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-firefox-root-cert-fix/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Spoofed TLS warning banners pressure admins and users into running certutil commands that bypass normal browser download checks. Covers document.execCommand('</description>
+    </item>
+    <item>
+      <title>SVG XML DTD &amp; Entity Expansion Risk Analysis</title>
+      <link>https://lureflint.github.io/posts/svg-dtd-entity-expansion/</link>
+      <guid>https://lureflint.github.io/posts/svg-dtd-entity-expansion/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Never pass untrusted SVGs through non-hardened XML parsers with external entities or expansion enabled. Details &lt;!ENTITY ...&gt; static parsing inside .svg files</description>
+    </item>
+    <item>
+      <title>Byte ADD/SUB/ROT Smuggling Evasion</title>
+      <link>https://lureflint.github.io/posts/smuggling-subtract-add-caesar/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-subtract-add-caesar/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Simple byte shifts break XOR-only brute-forcers while remaining trivial to test statically. Walks through (b - 7 + 256) &amp; 0xff extraction, magic-byte checks, </description>
+    </item>
+    <item>
+      <title>desktopimgdownldr.exe Arbitrary File Download</title>
+      <link>https://lureflint.github.io/posts/lolbin-desktopimgdownldr/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-desktopimgdownldr/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>Downloads remote files directly into PersonalizationCSP cache folders. Documents desktopimgdownldr.exe abused flag /lockscreenurl: on Windows with EDR hunting</description>
+    </item>
+    <item>
+      <title>Legitimate Open-Redirect Chaining in Phishing</title>
+      <link>https://lureflint.github.io/posts/obf-open-redirect-abuse/</link>
+      <guid>https://lureflint.github.io/posts/obf-open-redirect-abuse/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Reputation filters trusting the outer domain overlook the redirected destination. Explains static reversal of ?redirect=https://... (URL Evasion) safely with </description>
+    </item>
+    <item>
+      <title>YARA Rule: Base64 / Hex ISO-9660 Hints</title>
+      <link>https://lureflint.github.io/posts/det-yara-base64-iso-cd001/</link>
+      <guid>https://lureflint.github.io/posts/det-yara-base64-iso-cd001/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Detection Rules</category>
+      <description>Few legitimate external emails ever download .iso or .vhd files via inline JS. Ready-to-tune YARA rule for SEG / Disk targeting T1553.005 with false-positive </description>
+    </item>
+    <item>
+      <title>Standard Operating Procedure: URL &amp; IOC Defanging</title>
+      <link>https://lureflint.github.io/posts/pb-url-defanging-sop/</link>
+      <guid>https://lureflint.github.io/posts/pb-url-defanging-sop/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>SOC Playbooks &amp; Defense</category>
+      <description>Stops accidental double-click infections by fellow analysts or executives. Actionable SOC Hygiene procedure (Documentation) mapped to T1566.002 for Tier-1/Tie</description>
+    </item>
+    <item>
+      <title>Zoom Audio/Camera Repair ClickFix Lure</title>
+      <link>https://lureflint.github.io/posts/clickfix-zoom-meeting-audio-fix/</link>
+      <guid>https://lureflint.github.io/posts/clickfix-zoom-meeting-audio-fix/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>ClickFix Lures</category>
+      <description>Phishing invites lead to cloned Zoom waiting rooms claiming microphone drivers crashed and offering a one-paste repair script. Covers navigator.clipboard.writ</description>
+    </item>
+    <item>
+      <title>SVG XXE Local File Read Assessment</title>
+      <link>https://lureflint.github.io/posts/svg-xxe-out-of-band/</link>
+      <guid>https://lureflint.github.io/posts/svg-xxe-out-of-band/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Phishing SVG &amp; Quishing</category>
+      <description>Unpatched PDF/thumbnail generators rendering uploaded SVGs can leak server credentials via XXE. Details SYSTEM 'file:///' static parsing inside .svg files, Se</description>
+    </item>
+    <item>
+      <title>HTML Smuggling Payloads Stashed in SVG &lt;path&gt;</title>
+      <link>https://lureflint.github.io/posts/smuggling-svg-path-stego/</link>
+      <guid>https://lureflint.github.io/posts/smuggling-svg-path-stego/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>HTML Smuggling</category>
+      <description>Custom data-* attributes provide invisible payload storage without failing XML schema validation. Walks through data-b64 / d='...' extraction, magic-byte chec</description>
+    </item>
+    <item>
+      <title>ie4uinit.exe -BaseSettings INF Execution</title>
+      <link>https://lureflint.github.io/posts/lolbin-ie4uinit-inf/</link>
+      <guid>https://lureflint.github.io/posts/lolbin-ie4uinit-inf/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>LOLBins &amp; Execution</category>
+      <description>Reads ie4uinit.inf relative to binary location for indirect command dispatch. Documents ie4uinit.exe abused flag -BaseSettings / -ClearIconCache on Windows wi</description>
+    </item>
+    <item>
+      <title>URL Shortener Layering Inside Quishing QR Codes</title>
+      <link>https://lureflint.github.io/posts/obf-qr-payload-shortener/</link>
+      <guid>https://lureflint.github.io/posts/obf-qr-payload-shortener/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Obfuscation &amp; Encoding</category>
+      <description>Never probe decoded phishing links from a live analyst browser or corporate IP. Explains static reversal of shortener -&gt; 302 -&gt; phish (Indirection) safely wit</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Lureflint — HTML Smuggling, Phishing .svg &amp; ClickFix Static Lure Dissector</title>
+  <meta name="description" content="Free 100% offline static dissector for HTML smuggling, weaponized .svg attachments, ClickFix fake-CAPTCHA payloads, local QR codes, XOR magic bytes, and SHA-256 IOCs.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lureflint.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://lureflint.github.io/feed.xml">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <meta property="og:site_name" content="Lureflint">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Lureflint — HTML Smuggling, Phishing .svg &amp; ClickFix Static Lure Dissector">
+  <meta property="og:description" content="Free 100% offline static dissector for HTML smuggling, weaponized .svg attachments, ClickFix fake-CAPTCHA payloads, local QR codes, XOR magic bytes, and SHA-256 IOCs.">
+  <meta property="og:url" content="https://lureflint.github.io/">
+  <meta property="og:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lureflint — HTML Smuggling, Phishing .svg &amp; ClickFix Static Lure Dissector">
+  <meta name="twitter:description" content="Free 100% offline static dissector for HTML smuggling, weaponized .svg attachments, ClickFix fake-CAPTCHA payloads, local QR codes, XOR magic bytes, and SHA-256 IOCs.">
+  <meta name="twitter:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lureflint.github.io/#org", "name": "Lureflint Security Research", "url": "https://lureflint.github.io/", "logo": {"@type": "ImageObject", "url": "https://lureflint.github.io/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://lureflint.github.io/#website", "url": "https://lureflint.github.io/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://lureflint.github.io/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://lureflint.github.io/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebApplication", "name": "Lureflint", "alternateName": "Lureflint Static Lure Dissector", "url": "https://lureflint.github.io/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (Web Browser — Offline Capable)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "featureList": ["ClickFix fake-CAPTCHA clipboard payload extraction", "PowerShell UTF-16LE -EncodedCommand and MSHTA deobfuscation", "Weaponized SVG script, foreignObject, onload, and data:text/html;base64 inspection", "100% local pure-JS vector and raster QR code decoding", "HTML smuggling Blob/Uint8Array/atob/XOR payload extraction", "45+ magic-byte signatures including ISO-9660 CD001", "Offline SHA-256, SHA-1, MD5 hashing and YARA rule export"]}]}</script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="Lureflint Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lfh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lfh-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lfh-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lfh-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lfh-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lfh-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+        <span>Lure<span class="brand-accent">flint</span></span>
+        <span class="brand-tag">Offline</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links"><li><a href="./index.html" class="active">Dissector</a></li><li><a href="./tools/index.html">Tools</a></li><li><a href="./guides/index.html">520+ Guides</a></li><li><a href="./samples/index.html">Samples</a></li><li><a href="./about/index.html">About</a></li><li><a href="./contact/index.html">Contact</a></li></ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-donate btn-sm header-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="./index.html#lure-workbench">Open Dissector</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="./index.html">Dissector</a><a href="./tools/index.html">Tools</a><a href="./guides/index.html">520+ Guides</a><a href="./samples/index.html">Samples</a><a href="./about/index.html">About</a><a href="./contact/index.html">Contact</a>
+    <a class="mobile-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support &amp; Donate (PayPal)</span></a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>100% Client-Side &bull; Zero Execution &bull; Zero Upload</span>
+      <h1>Dissect <span class="gradient-text">HTML Smuggling</span>, Phishing .svg &amp; ClickFix Lures Safely</h1>
+      <p class="hero-lead">
+        Stop chaining Notepad++, jsbeautifier, CyberChef, and online QR decoders — or risking victim PII leaks on public sandboxes. Lureflint parses pasted or dropped <code>.html</code>, <code>.svg</code>, <code>.svgz</code>, and <code>.hta</code> files purely as inert text right inside your browser.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#lure-workbench">Start Dissecting Free &rarr;</a>
+        <a class="btn btn-secondary" href="./guides/index.html">Browse 520 Threat Guides</a>
+        <a class="btn btn-ghost" href="./samples/index.html">Safe Demo Fixtures</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ClickFix + PS/MSHTA Auto-Decode</span>
+        <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Pure-JS Local QR Decoding</span>
+        <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>XOR + 45 Magic Bytes + SHA-256</span>
+      </div>
+    </div>
+    <div class="hero-visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" role="img" aria-label="Animated static lure dissection chamber showing HTML, SVG, ClickFix and QR inputs refracting into decoded IOCs">
+  <defs>
+    <linearGradient id="h-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1d36"/><stop offset="100%" stop-color="#070e1c"/>
+    </linearGradient>
+    <linearGradient id="h-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="h-scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="h-p1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="h-p2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <pattern id="h-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1e2d4a" stroke-width="0.8" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="560" height="410" rx="16" fill="url(#h-panel)"/>
+  <rect x="0" y="0" width="560" height="410" rx="16" fill="url(#h-grid)"/>
+  <!-- Status header inside chamber -->
+  <rect x="18" y="16" width="524" height="34" rx="8" fill="#070e1c" stroke="#1e2d4a"/>
+  <circle cx="34" cy="33" r="4.5" fill="#f43f5e"/>
+  <circle cx="50" cy="33" r="4.5" fill="#f59e0b"/>
+  <circle cx="66" cy="33" r="4.5" fill="#10b981"/>
+  <text x="86" y="37" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11">INERT_DISSECTOR // NO_EXEC • NO_IFRAME • NO_UPLOAD</text>
+  <rect x="444" y="23" width="84" height="20" rx="10" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="486" y="36.5" text-anchor="middle" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">100% LOCAL</text>
+  <!-- Left input lure cards -->
+  <g class="float-node">
+    <rect x="22" y="84" width="142" height="58" rx="10" fill="#141328" stroke="#f43f5e" stroke-opacity="0.7"/>
+    <text x="34" y="106" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">clickfix.html</text>
+    <text x="34" y="122" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="9">clipboard.writeText</text>
+    <text x="34" y="134" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="8.5">PS -enc UTF16LE</text>
+  </g>
+  <g class="float-node-2">
+    <rect x="22" y="172" width="142" height="58" rx="10" fill="#0d1d34" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="34" y="194" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">invoice.svg</text>
+    <text x="34" y="210" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="9">&lt;foreignObject&gt; + QR</text>
+    <text x="34" y="222" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="8.5">data:text/html;b64</text>
+  </g>
+  <g class="float-node-3">
+    <rect x="22" y="260" width="142" height="58" rx="10" fill="#0e1a30" stroke="#818cf8" stroke-opacity="0.7"/>
+    <text x="34" y="282" fill="#a5b4fc" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">smuggle.hta</text>
+    <text x="34" y="298" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="9">Blob + Uint8Array</text>
+    <text x="34" y="310" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="8.5">XOR 0x42 • ZIP/ISO</text>
+  </g>
+  <!-- Animated incoming rays -->
+  <path class="dash-flow" d="M164 113 C200 113, 210 185, 240 198" fill="none" stroke="url(#h-beam)" stroke-width="2.4"/>
+  <path class="dash-flow" d="M164 201 L236 201" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+  <path class="dash-flow" d="M164 289 C200 289, 210 215, 240 205" fill="none" stroke="#818cf8" stroke-width="2.4"/>
+  <!-- Animated laser scan beam -->
+  <g class="scan-beam">
+    <rect x="218" y="198" width="124" height="4" rx="2" fill="url(#h-scan)"/>
+  </g>
+  <!-- Center faceted Lureflint Prism -->
+  <g class="prism-spin" transform="translate(280,201)">
+    <circle r="76" fill="none" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 6"/>
+    <circle r="57" fill="none" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <polygon points="0,-54 40,0 0,54 -40,0" fill="#091326" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="0,-54 0,0 -40,0" fill="url(#h-p1)" opacity="0.92"/>
+    <polygon points="0,-54 40,0 0,0" fill="url(#h-p2)" opacity="0.88"/>
+    <polygon points="-40,0 0,0 0,54" fill="#0891b2" opacity="0.65"/>
+    <polygon points="0,0 40,0 0,54" fill="#1e3a5f" opacity="0.92"/>
+    <polygon points="0,-16 12,0 0,16 -12,0" fill="#f8fafc"/>
+  </g>
+  <!-- Animated outgoing decoded IOC rays -->
+  <path class="dash-flow" d="M322 194 C356 176, 368 106, 396 106" fill="none" stroke="#22d3ee" stroke-width="2.3"/>
+  <path class="dash-flow" d="M324 201 L396 184" fill="none" stroke="#10b981" stroke-width="2.3"/>
+  <path class="dash-flow" d="M324 205 L396 254" fill="none" stroke="#f59e0b" stroke-width="2.3"/>
+  <path class="dash-flow" d="M322 210 C356 238, 368 318, 396 318" fill="none" stroke="#818cf8" stroke-width="2.3"/>
+  <!-- Right extracted IOC output pills -->
+  <g transform="translate(396,82)">
+    <rect width="144" height="46" rx="9" fill="#0a1c2e" stroke="#22d3ee" stroke-opacity="0.7"/>
+    <text x="12" y="20" fill="#67e8f9" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">DECODED PS/MSHTA</text>
+    <text x="12" y="35" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="8.5">hxxps://ioc[.]invalid</text>
+  </g>
+  <g transform="translate(396,158)">
+    <rect width="144" height="46" rx="9" fill="#0a201d" stroke="#10b981" stroke-opacity="0.7"/>
+    <text x="12" y="20" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">LOCAL QR DECODE</text>
+    <text x="12" y="35" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="8.5">Reed-Solomon v1–v10</text>
+  </g>
+  <g transform="translate(396,230)">
+    <rect width="144" height="46" rx="9" fill="#1f180b" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="12" y="20" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">MAGIC + XOR KEY</text>
+    <text x="12" y="35" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="8.5">MZ • PK • CD001 • LNK</text>
+  </g>
+  <g transform="translate(396,296)">
+    <rect width="144" height="46" rx="9" fill="#13162f" stroke="#818cf8" stroke-opacity="0.7"/>
+    <text x="12" y="20" fill="#c7d2fe" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">SHA-256 &amp; YARA</text>
+    <text x="12" y="35" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="8.5">Export JSON/CSV/MD</text>
+  </g>
+  <!-- Bottom telemetry bar -->
+  <rect x="22" y="358" width="516" height="34" rx="8" fill="#070e1c" stroke="#1e2d4a"/>
+  <text x="36" y="379" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="10">SHA-256: <tspan fill="#22d3ee">7b38bbda…924aaa</tspan>  •  ENTROPY: <tspan fill="#f59e0b">6.84</tspan>  •  PARSE: <tspan fill="#10b981">2.4 ms</tspan></text>
+</svg></div>
+  </div>
+</section>
+
+<section class="workbench-section" id="lure-workbench" aria-label="Static Lure Dissector Tool">
+  <div class="container">
+    <div class="workbench">
+      <div class="workbench-top">
+        <div class="wb-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><line x1="22" y1="8.5" x2="12" y2="12"/><line x1="2" y1="8.5" x2="12" y2="12"/></svg>
+          <span>Lureflint Static Lure Dissector</span>
+        </div>
+        <div class="wb-badges">
+          <span class="pill pill-safe">Zero Execution</span>
+          <span class="pill pill-cyan">Zero Upload</span>
+          <span class="pill">No &lt;iframe&gt;</span>
+          <span class="pill">Offline QR + SHA-256</span>
+        </div>
+      </div>
+      <div class="sample-bar">
+        <span class="sample-label">Safe Demo Fixtures:</span>
+        <button type="button" class="sample-chip" data-sample="clickfix">ClickFix Turnstile</button>
+        <button type="button" class="sample-chip" data-sample="svg-foreign">Phishing SVG</button>
+        <button type="button" class="sample-chip" data-sample="svg-qr">Vector QR SVG</button>
+        <button type="button" class="sample-chip" data-sample="smuggling-xor">XOR ZIP Smuggling</button>
+        <button type="button" class="sample-chip" data-sample="hta-mshta">HTA + MSHTA</button>
+        <button type="button" class="sample-chip" data-sample="mixed-lure">Multi-Stage Lure</button>
+      </div>
+      <div class="input-area-wrap">
+        <div class="dropzone" id="dropzone">
+          <label for="lure-input" class="sr-only">Paste suspicious HTML, SVG, HTA, JS, or EML source</label>
+          <textarea id="lure-input" class="lure-textarea" spellcheck="false" autocomplete="off" placeholder="Paste raw .html, .svg, .hta, .js, .vbs, .ps1, or .eml source here — OR drag &amp; drop a file anywhere in this box.&#10;&#10;Lureflint tokenizes everything strictly as inert text in browser memory. Zero scripts execute, zero iframes mount, and zero bytes leave your machine.&#10;&#10;Shortcut: Ctrl+Enter (or Cmd+Enter) to dissect immediately."></textarea>
+        </div>
+        <div class="input-controls">
+          <div class="controls-left">
+            <label class="btn btn-secondary btn-sm" for="lure-file" style="cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Drop / Select File
+            </label>
+            <input type="file" id="lure-file" accept=".html,.htm,.svg,.svgz,.hta,.js,.jse,.vbs,.vbe,.ps1,.txt,.eml,.xml" class="sr-only">
+            <span class="file-meta" id="file-meta">Ready &mdash; paste or drop .html / .svg / .hta / .js / .eml</span>
+          </div>
+          <div class="controls-right">
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-btn">Clear</button>
+            <button type="button" class="btn btn-primary" id="analyze-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Dissect Statically
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="results-shell" id="results-shell" aria-live="polite">
+        <div class="results-empty">Paste any suspicious artifact or click a safe synthetic sample above to dissect it offline. Nothing is executed, rendered, or uploaded.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Replace 4 Separate Tabs in One Safe Workspace</h2>
+      <p>Purpose-built for daily Tier-1 and Tier-2 SOC tickets where speed, zero-execution safety, and artifact privacy cannot be compromised.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+        <h3>ClickFix Fake-CAPTCHA Extractor</h3>
+        <p>Detects <code>clipboard.writeText</code>, <code>execCommand('copy')</code>, and <code>clipboardData.setData</code> lures, statically folding concatenation, <code>atob()</code>, and UTF-16LE PowerShell <code>-enc</code> / MSHTA IOCs.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="color:var(--emerald);background:var(--emerald-dim)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="19" y="14" width="2" height="7"/></svg></div>
+        <h3>Weaponized .svg &amp; Local QR Decoder</h3>
+        <p>Extracts <code>&lt;script&gt;</code>, <code>&lt;foreignObject&gt;</code>, inline <code>on*=</code> handlers, SMIL triggers, and recursive <code>data:text/html;base64</code> links — plus decodes vector and raster QR codes offline via pure-JS Reed-Solomon math.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="color:var(--amber);background:var(--amber-dim)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>HTML Smuggling &amp; XOR Magic Recovery</h3>
+        <p>Reconstructs <code>Blob</code>, <code>Uint8Array</code>, <code>atob()</code>, and hidden DOM blobs, brute-forces single-byte XOR keys (0x01–0xFF), detects 45+ magic headers including ISO <code>CD001</code>, and computes SHA-256/SHA-1/MD5 locally.</p>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Specialized Offline SOC Micro-Tools</h2>
+      <p>Bookmark dedicated workflows tailored to specific phishing and obfuscation tasks — all powered by the same zero-upload static engine.</p>
+    </div>
+    <div class="grid-3"><a class="card" href="./tools/clickfix-decoder/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1204.004</span><h3>ClickFix Payload Decoder</h3><p>Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a><a class="card" href="./tools/svg-phishing-analyzer/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1059.007</span><h3>SVG Phishing Analyzer</h3><p>Inspect weaponized .svg attachments safely as inert tokens: &lt;script&gt;, &lt;foreignObject&gt;, onload=, data:text/html;base64 &amp; SMIL.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a><a class="card" href="./tools/html-smuggling-extractor/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1027.006</span><h3>HTML Smuggling Extractor</h3><p>Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a><a class="card" href="./tools/hta-deobfuscator/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1218.005</span><h3>HTA Static Deobfuscator</h3><p>Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a><a class="card" href="./tools/qr-code-decoder/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1566.002</span><h3>Offline Phishing QR Decoder</h3><p>Decode vector SVG (&lt;rect&gt;/&lt;path&gt;) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a><a class="card" href="./tools/powershell-enc-decoder/index.html"><span class="pill pill-safe" style="align-self:flex-start;margin-bottom:10px">T1059.001</span><h3>PowerShell -enc Decoder</h3><p>Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.</p><div class="card-meta"><span>100% Offline</span><span>Open Tool &rarr;</span></div></a></div>
+    <div style="text-align:center;margin-top:24px"><a class="btn btn-secondary" href="./tools/index.html">View All 10 Tools &rarr;</a></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>CyberChef-Style Offline Quick Decoder</h2>
+      <p>Unwrap standalone Base64, PowerShell UTF-16LE, hex, HTML entities, XOR keys, magic headers, hashes, or defang URLs without leaving this tab.</p>
+    </div>
+    <div class="decoder-box">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <h3 style="margin:0;font-family:var(--font-display)">Offline Quick Decoder Workbench</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <label for="dec-op" class="sr-only">Transform Operation</label>
+      <select id="dec-op" class="search-input" style="flex:0 0 auto;padding:8px 12px"><option value="b64-utf16" selected>Base64 → UTF-16LE (PowerShell -enc)</option><option value="b64-utf8">Base64 → UTF-8 Decode</option><option value="b64-enc">UTF-8 → Base64 Encode</option><option value="b32-dec">Base32 Decode</option><option value="hex-dec">Hex String → Text</option><option value="url-dec">URL / Percent Decode</option><option value="html-ent">HTML Entity Decode</option><option value="ps-clean">PowerShell / CMD Deobfuscator</option><option value="reverse">Reverse String</option><option value="xor-brute">XOR Brute-Force (0x01–0xFF, Magic Scored)</option><option value="xor-key">XOR With Custom Key (Hex or Text)</option><option value="magic">Identify Magic Bytes + Entropy + SHA-256</option><option value="sha256">Compute SHA-256 / SHA-1 / MD5</option><option value="defang">Defang URLs / Domains / IPs / Emails</option></select>
+      <label for="dec-key" class="sr-only">Optional XOR Key</label>
+      <input id="dec-key" class="search-input" type="text" placeholder="XOR key (e.g. 0x42)" style="width:155px;flex:0 0 auto;padding:8px 12px">
+      <button type="button" id="dec-run" class="btn btn-primary btn-sm">Transform</button>
+      <button type="button" id="dec-copy" class="btn btn-secondary btn-sm">Copy Output</button>
+    </div>
+  </div>
+  <div class="decoder-grid">
+    <div>
+      <label for="dec-input" class="file-meta" style="display:block;margin-bottom:6px">Input (Base64 / Hex / Escaped / URL)</label>
+      <textarea id="dec-input" class="decoder-textarea" spellcheck="false" placeholder="Paste Base64, hex bytes, PowerShell -enc string, or URLs to decode offline..."></textarea>
+    </div>
+    <div>
+      <label for="dec-output" class="file-meta" style="display:block;margin-bottom:6px">Decoded Output</label>
+      <textarea id="dec-output" class="decoder-textarea" readonly spellcheck="false" placeholder="Output appears locally in milliseconds..."></textarea>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Enterprise Static Analysis Knowledge Base (520 Guides)</h2>
+      <p>Deep, structured SOC references covering ClickFix families, SVG quishing, HTML smuggling primitives, 70 LOLBins, encodings, magic bytes, YARA/Sigma/KQL rules, and hardening playbooks.</p>
+    </div>
+    <div class="grid-3"><a class="card" href="./categories/clickfix-lures/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">T1204.004</div><h3>ClickFix Lures</h3><p>Fake-CAPTCHA, clipboard-hijack, Win+R, macOS Terminal, and social-engineering execution lures dissected statically.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/svg-phishing/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">T1059.007</div><h3>Phishing SVG &amp; Quishing</h3><p>Weaponized .svg attachments, &lt;foreignObject&gt;, onload= handlers, data:text/html;base64 URIs, SMIL tricks, and local QR quishing analysis.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/html-smuggling/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">T1027.006</div><h3>HTML Smuggling</h3><p>Blob/Uint8Array assembly, atob() chunking, XOR/RC4/AES smuggling, ISO/VHD/LNK MoTW bypasses, and magic-byte SHA-256 triage.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/lolbins-execution/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">T1218</div><h3>LOLBins &amp; Execution</h3><p>PowerShell, MSHTA, CMD, rundll32, regsvr32, certutil, osascript, and 70 living-off-the-land execution primitives.</p><div class="card-meta"><span>70 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/obfuscation-encoding/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">T1027 / T1140</div><h3>Obfuscation &amp; Encoding</h3><p>Base64, XOR, RC4, AES WebCrypto, JSFuck, Packer, Unicode homoglyphs, anti-DevTools, and static deobfuscation techniques.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/file-magic-forensics/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">HEX / MIME</div><h3>File Magic Bytes</h3><p>Exact hex signatures, offsets, MIME mismatches, ISO/VHD/MZ/ZIP/LNK detection, polyglots, and Shannon entropy reference.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/detection-rules/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">YARA / KQL / SPL</div><h3>Detection Rules</h3><p>Ready-to-deploy YARA rules, Sigma YAML, Defender KQL, Splunk SPL, Elastic EQL, Suricata, Zeek, ASR, and SEG policies.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/soc-playbooks/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">SOC / IR / HARDEN</div><h3>SOC Playbooks &amp; Defense</h3><p>Tier-1/Tier-2 triage workflows, RunMRU &amp; MotW forensics, GPO/Intune/CSP/WDAC hardening, and zero-leak IR procedures.</p><div class="card-meta"><span>60 guides</span><span>Explore &rarr;</span></div></a><a class="card" href="./categories/tool-comparisons/index.html"><div class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">WORKFLOW / ARCH</div><h3>Guides &amp; Comparisons</h3><p>Tool comparisons (vs CyberChef, Notepad++, sandboxes), micro-tool guides, static parser architecture, and self-hosting.</p><div class="card-meta"><span>30 guides</span><span>Explore &rarr;</span></div></a></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured Research &amp; Detection Guides</h2>
+      <p>Start with one cornerstone reference from each of Lureflint's nine defensive knowledge domains.</p>
+    </div>
+    <div class="grid-3"><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">ClickFix Lures</span><h3><a href="./posts/clickfix-cloudflare-turnstile-spoof/index.html" style="color:inherit">Fake Cloudflare Turnstile ClickFix Lure</a></h3><p>Attackers clone Turnstile checkboxes and swap verification success with a three-step Run dialog prompt carrying PowerShell or MSHTA stages. Covers navigator.c</p><div class="card-meta"><span>T1204.004</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">Phishing SVG &amp; Quishing</span><h3><a href="./posts/svg-script-onload-redirect/index.html" style="color:inherit">SVG &lt;script&gt; + onload= Phishing Redirect Analysis</a></h3><p>When a standalone .svg attachment is opened in Chrome, Edge, or Firefox, SVG scripts execute under the document origin just like HTML. Details &lt;script&gt; / onlo</p><div class="card-meta"><span>T1059.007</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">HTML Smuggling</span><h3><a href="./posts/smuggling-blob-uint8array-basics/index.html" style="color:inherit">HTML Smuggling with Blob &amp; Uint8Array Explained</a></h3><p>Assembling binary bytes inside browser memory means email gateways and HTTP proxies never observe the executable on the wire. Walks through new Blob([uint8Arr</p><div class="card-meta"><span>T1027.006</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">LOLBins &amp; Execution</span><h3><a href="./posts/lolbin-powershell-encodedcommand/index.html" style="color:inherit">PowerShell -EncodedCommand (-enc) Static Analysis</a></h3><p>PowerShell accepts unambiguous prefixes down to -e, so rules matching only -EncodedCommand miss real attacks. Documents powershell.exe abused flag -enc / -e /</p><div class="card-meta"><span>T1059.001</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">Obfuscation &amp; Encoding</span><h3><a href="./posts/obf-base64-standard-rfc4648/index.html" style="color:inherit">Standard Base64 (RFC 4648) in Phishing Lures</a></h3><p>Recognize iconic prefixes instantly: TVqQ (MZ PE), UEsDB (ZIP), PHN2Zw (SVG), and PCFET (DOCTYPE). Explains static reversal of atob() / btoa() (Encoding) safe</p><div class="card-meta"><span>T1027</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">File Magic Bytes</span><h3><a href="./posts/magic-pe-mz-4d5a/index.html" style="color:inherit">MZ / PE Executable Magic Bytes (4D 5A)</a></h3><p>Every Windows PE executable, DLL, screensaver, Control Panel applet, and Excel XLL begins with MZ. Lists hex signature 4D 5A at offset 0x0000 for .exe / .dll </p><div class="card-meta"><span>T1027.006</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">Detection Rules</span><h3><a href="./posts/det-yara-clickfix-clipboard/index.html" style="color:inherit">YARA Rule: ClickFix Clipboard Hijack HTML</a></h3><p>Legitimate &#x27;Copy code&#x27; docs rarely contain Win+R alongside hidden PowerShell or MSHTA flags. Ready-to-tune YARA rule for Email / Disk targeting T1204.004 with</p><div class="card-meta"><span>T1204.004</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">SOC Playbooks &amp; Defense</span><h3><a href="./posts/pb-tier1-clickfix-triage/index.html" style="color:inherit">Tier-1 SOC Playbook: Rapid ClickFix Ticket Triage</a></h3><p>Separating &#x27;received lure&#x27; from &#x27;pressed Win+R Enter&#x27; saves hours of unnecessary IR escalation. Actionable Incident Response procedure (5-Minute Workflow) map</p><div class="card-meta"><span>T1204.004</span><span>Read Guide &rarr;</span></div></article><article class="card"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:10px">Guides &amp; Comparisons</span><h3><a href="./posts/cmp-lureflint-vs-cyberchef/index.html" style="color:inherit">Lureflint vs CyberChef for Daily Phishing Triage</a></h3><p>Eliminates manually hunting 8–12 separate recipes just to unwrap one fake-CAPTCHA or smuggling ticket. Compares Tool Comparison workflows for Static Analysis </p><div class="card-meta"><span>T1027.006</span><span>Read Guide &rarr;</span></div></article></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:860px">
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>How Lureflint keeps sensitive phishing investigations fast, accurate, and 100% private.</p>
+    </div>
+    <details class="faq-item" open><summary>Does Lureflint ever execute, render, or iframe-load my uploaded file?</summary><div class="faq-body">No. Every file or pasted snippet is tokenized purely as inert text in browser memory. Lureflint uses zero <code>eval()</code>, zero <code>new Function()</code>, zero iframes, and zero DOM injection of untrusted markup. Even vector SVG QR codes are rasterized purely via JavaScript math.</div></details>
+    <details class="faq-item"><summary>Does any artifact data leave my computer?</summary><div class="faq-body">Zero bytes are transmitted anywhere during analysis. Hashes (SHA-256, SHA-1, MD5), QR decoding, XOR brute-forcing, and YARA/Markdown/CSV exports all execute locally inside your browser tab — making Lureflint safe for GDPR-sensitive and confidential corporate phishing tickets.</div></details>
+    <details class="faq-item"><summary>How is Lureflint different from CyberChef or public sandboxes?</summary><div class="faq-body">Public sandboxes upload artifacts externally and can hit sleep/UA evasion gates. CyberChef requires manually chaining 6–10 recipes per ticket. Lureflint combines automatic ClickFix extraction, SVG/QR inspection, Blob/XOR smuggling recovery, magic bytes, SHA-256, defanging, and YARA generation in a single click.</div></details>
+    <details class="faq-item"><summary>Can our SOC team self-host Lureflint offline or on an internal intranet?</summary><div class="faq-body">Yes. Lureflint is pure static HTML, CSS, and zero-dependency JavaScript with full offline fallbacks (including pure-JS SHA-256 that works even over <code>file://</code>). You can host it on GitHub Pages, an internal NGINX server, or an air-gapped jump host.</div></details>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="./index.html" style="margin-bottom:12px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lff-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lff-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lff-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lff-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lff-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lff-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+            <span>Lure<span class="brand-accent">flint</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:340px;margin:0 0 14px">
+            Free, 100% client-side static lure dissector for SOC analysts. Inspect HTML smuggling, weaponized <code>.svg</code> attachments, ClickFix fake-CAPTCHA payloads, and <code>.hta</code> files with zero execution and zero upload telemetry.
+          </p>
+          <span class="pill pill-safe">Zero-Upload • Inert AST • Offline QR</span>
+          <div class="footer-support"><a class="btn btn-donate btn-sm" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate via PayPal</span></a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Core Tools</h4>
+          <ul>
+            <li><a href="./tools/clickfix-decoder/index.html">ClickFix Payload Decoder</a></li>
+            <li><a href="./tools/svg-phishing-analyzer/index.html">SVG Phishing Analyzer</a></li>
+            <li><a href="./tools/html-smuggling-extractor/index.html">HTML Smuggling Extractor</a></li>
+            <li><a href="./tools/qr-code-decoder/index.html">Offline Phishing QR Decoder</a></li>
+            <li><a href="./tools/hta-deobfuscator/index.html">HTA Static Deobfuscator</a></li>
+            <li><a href="./tools/xor-brute-forcer/index.html">XOR Magic-Byte Brute Forcer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Knowledge Base</h4>
+          <ul>
+            <li><a href="./guides/index.html">All 520+ Security Guides</a></li>
+            <li><a href="./categories/clickfix-lures/index.html">ClickFix Lure Families</a></li>
+            <li><a href="./categories/svg-phishing/index.html">SVG &amp; Quishing Vectors</a></li>
+            <li><a href="./categories/html-smuggling/index.html">HTML Smuggling Primitives</a></li>
+            <li><a href="./categories/detection-rules/index.html">YARA, Sigma &amp; KQL Rules</a></li>
+            <li><a href="./samples/index.html">Safe Test Fixtures</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Governance</h4>
+          <ul>
+            <li><a href="./about/index.html">About Lureflint</a></li>
+            <li><a href="./methodology/index.html">Static Parsing Methodology</a></li>
+            <li><a href="./editorial-policy/index.html">Editorial Policy</a></li>
+            <li><a href="./privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="./terms/index.html">Terms of Service</a></li>
+            <li><a href="./cookie-policy/index.html">Cookie &amp; Ad Policy</a></li>
+            <li><a href="./disclaimer/index.html">Defensive Use Disclaimer</a></li>
+            <li><a href="./security/index.html">Security Policy</a></li>
+            <li><a href="./contact/index.html">Contact</a></li>
+            <li><a href="./sitemap/index.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lureflint Security Research. Built strictly for authorized defensive analysis and education. &middot; Developed by <a class="dev-credit" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">Xpert4Cyber</a></span>
+        <span><a href="./faq/index.html">FAQ</a> &middot; <a href="./changelog/index.html">Changelog</a> &middot; <a href="./feed.xml">RSS Feed</a> &middot; <a href="./llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Percentage / Progress Go-To-Top Button -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top (0% scrolled)" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 58 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="lf-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="29" cy="29" r="25"/>
+      <circle class="ring-fill" cx="29" cy="29" r="25"/>
+    </svg>
+    <span class="scroll-top-inner">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+      <span class="scroll-pct">0%</span>
+    </span>
+  </button>
+
+  <script src="./assets/js/crypto-utils.js" defer></script>
+  <script src="./assets/js/qr-decoder.js" defer></script>
+  <script src="./assets/js/dissector.js" defer></script>
+  <script src="./assets/js/samples.js" defer></script>
+<script src="./assets/js/app.js" defer></script>
+</body>
+</html>

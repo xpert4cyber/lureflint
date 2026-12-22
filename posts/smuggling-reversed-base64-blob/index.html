@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Reversed Base64 HTML Smuggling Reconstruction — Analyst Field Note</title>
+  <meta name="description" content="Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. Walks through b64.split(&#x27;&#x27;).reverse() extraction, magic-">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://lureflint.github.io/posts/smuggling-reversed-base64-blob/">
+  <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://lureflint.github.io/feed.xml">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <meta property="og:site_name" content="Lureflint">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Reversed Base64 HTML Smuggling Reconstruction — Analyst Field Note">
+  <meta property="og:description" content="Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. Walks through b64.split(&#x27;&#x27;).reverse() extraction, magic-">
+  <meta property="og:url" content="https://lureflint.github.io/posts/smuggling-reversed-base64-blob/">
+  <meta property="og:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reversed Base64 HTML Smuggling Reconstruction — Analyst Field Note">
+  <meta name="twitter:description" content="Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. Walks through b64.split(&#x27;&#x27;).reverse() extraction, magic-">
+  <meta name="twitter:image" content="https://lureflint.github.io/assets/svg/og-image.svg">
+  <meta property="article:published_time" content="2026-10-10"><meta property="article:modified_time" content="2026-12-14">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lureflint.github.io/#org", "name": "Lureflint Security Research", "url": "https://lureflint.github.io/", "logo": {"@type": "ImageObject", "url": "https://lureflint.github.io/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://lureflint.github.io/#website", "url": "https://lureflint.github.io/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://lureflint.github.io/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://lureflint.github.io/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebPage", "@id": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/#webpage", "url": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/", "name": "Reversed Base64 HTML Smuggling Reconstruction — Analyst Field Note", "description": "Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. Walks through b64.split('').reverse() extraction, magic-", "isPartOf": {"@id": "https://lureflint.github.io/#website"}, "breadcrumb": {"@id": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lureflint.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://lureflint.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "HTML Smuggling", "item": "https://lureflint.github.io/categories/html-smuggling/"}, {"@type": "ListItem", "position": 4, "name": "Reversed Base64 HTML Smuggling Reconstruction", "item": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/"}]}, {"@type": "TechArticle", "headline": "Reversed Base64 HTML Smuggling Reconstruction", "description": "Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. Walks through b64.split('').reverse() extraction, magic-", "datePublished": "2026-10-10", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Lureflint Threat Research Team", "url": "https://lureflint.github.io/about/"}, "publisher": {"@id": "https://lureflint.github.io/#org"}, "mainEntityOfPage": {"@id": "https://lureflint.github.io/posts/smuggling-reversed-base64-blob/#webpage"}, "articleSection": "HTML Smuggling", "inLanguage": "en", "image": "https://lureflint.github.io/assets/svg/og-image.svg", "proficiencyLevel": "Intermediate"}]}</script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Lureflint Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lfh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lfh-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lfh-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lfh-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lfh-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lfh-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+        <span>Lure<span class="brand-accent">flint</span></span>
+        <span class="brand-tag">Offline</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links"><li><a href="../../index.html">Dissector</a></li><li><a href="../../tools/index.html">Tools</a></li><li><a href="../../guides/index.html" class="active">520+ Guides</a></li><li><a href="../../samples/index.html">Samples</a></li><li><a href="../../about/index.html">About</a></li><li><a href="../../contact/index.html">Contact</a></li></ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-donate btn-sm header-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate</span></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="../../index.html#lure-workbench">Open Dissector</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="../../index.html">Dissector</a><a href="../../tools/index.html">Tools</a><a href="../../guides/index.html">520+ Guides</a><a href="../../samples/index.html">Samples</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact</a>
+    <a class="mobile-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Support &amp; Donate (PayPal)</span></a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <article class="article-shell">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a> <span>/</span>
+      <a href="../../guides/index.html">Guides</a> <span>/</span>
+      <a href="../../categories/html-smuggling/index.html">HTML Smuggling</a> <span>/</span>
+      <span aria-current="page">Reversed Base64 HTML Smuggling Reconstruction</span>
+    </nav>
+    <div class="article-layout">
+      <div class="article-main">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <a href="../../categories/html-smuggling/index.html" class="pill pill-cyan">HTML Smuggling</a>
+          <span class="pill pill-warn">HIGH</span>
+          <span class="pill">T1027</span>
+        </div>
+        <h1>Reversed Base64 HTML Smuggling Reconstruction</h1>
+        <div class="article-byline">
+          <span>By <strong>Lureflint Threat Research Team</strong></span>
+          <span>Published <time datetime="2026-10-10">2026-10-10</time></span>
+          <span>Updated <time datetime="2026-12-14">2026-12-14</time></span>
+          <span>Static Analysis Reference</span>
+        </div>
+
+        <div class="direct-answer" id="quick-answer">
+          <div class="direct-answer-label">Direct Answer &bull; Executive Summary</div>
+          <p>Reversed Base64 HTML Smuggling Reconstruction maps to T1027 (HIGH severity). Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly. During static triage, check both forward and reversed base64 candidates against known file magic headers, keeping untrusted artifacts completely offline inside an inert text parser rather than executing them or uploading victim data to public sandboxes.</p>
+        </div>
+
+        
+
+        <h2 id="specs">Technical Specification Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>Category</th><td><a href="../../categories/html-smuggling/index.html">HTML Smuggling</a></td></tr>
+              <tr><th>Technique</th><td><code>String-reverse evasion</code></td></tr>
+              <tr><th>Core API / Marker</th><td><code>b64.split(&#x27;&#x27;).reverse()</code></td></tr>
+              <tr><th>MITRE Ref</th><td>Browser JS</td></tr>
+              <tr><th>MITRE ATT&amp;CK</th><td><code>T1027</code></td></tr>
+              <tr><th>Risk Classification</th><td><span class="pill pill-warn">HIGH</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="mechanics">In-Browser Smuggling Mechanics &amp; Evasion</h2>
+        <p><strong>Reversed Base64 HTML Smuggling Reconstruction</strong> uses client-side JavaScript primitives (<code>b64.split(&#x27;&#x27;).reverse()</code>) to reconstruct payloads entirely inside browser memory rather than fetching binaries over HTTP. Noticeable reversed Base64 markers like ==QMjV or =ACQz... betray reversed MZ/ZIP payloads instantly.</p><p>Because email gateways and TLS-inspecting proxies only observe benign-looking markup, static local extraction paired with magic-byte identification and SHA-256 hashing is the fastest safe way to unmask the final dropped file.</p>
+
+        <h2 id="signature">Inert Sample / Signature Pattern</h2>
+        <p>The following defanged, inert example illustrates the structure analysts encounter during static inspection. Never execute untrusted snippets outside an isolated lab.</p>
+        <div class="code-header">
+          <span>HTML Smuggling &mdash; Inert Reference Snippet</span>
+          <button type="button" class="btn btn-sm btn-ghost" data-copy-target="snip-149">Copy</button>
+        </div>
+        <pre class="code-block nowrap" id="snip-149">const b = atob(enc.split(&quot;&quot;).reverse().join(&quot;&quot;));</pre>
+
+        <h2 id="detection">Detection &amp; Hunting Guidance</h2>
+        <p>Check both forward and reversed Base64 candidates against known file magic headers.</p>
+        <div class="code-header">
+          <span>Quick Static Hunting Pattern</span>
+          <button type="button" class="btn btn-sm btn-ghost" data-copy-target="rule-149">Copy</button>
+        </div>
+        <pre class="code-block nowrap" id="rule-149"># Category: HTML Smuggling  |  MITRE: T1027
+# Focus: Check both forward and reversed Base64 candidates against known file magic headers.
+# Suggested workflow: Inspect statically in Lureflint -&gt; pivot SHA-256 &amp; defanged URLs in EDR/SIEM</pre>
+
+        
+
+        <h2 id="triage">Step-by-Step Static Triage Workflow</h2>
+        <ol><li>Load the suspect `.html`, `.htm`, or `.svg` into Lureflint statically — never double-click it locally.</li><li>Review the <strong>Smuggled Blobs</strong> tab for extracted `Uint8Array`, `atob()`, or hidden DOM container payloads.</li><li>Check XOR brute-force candidates, entropy score, and declared MIME vs actual magic-byte mismatches.</li><li>Copy the extracted payload SHA-256 and pivot inside internal EDR, SIEM, and MISP without uploading raw victim HTML.</li><li>If further reverse engineering is needed, save only as `.bin.defanged` and transfer to an air-gapped lab.</li></ol>
+        <div style="margin:18px 0">
+          <a class="btn btn-primary" href="../../index.html#lure-workbench">Open in Lureflint Static Dissector &rarr;</a>
+        </div>
+
+        <h2 id="hardening">Defensive Hardening &amp; Controls</h2>
+        <ul><li>Block or quarantine high-risk inbound email attachments (`.hta`, `.svgz`, `.iso`, `.vhd`, `.vhdx`, `.lnk`, `.wsf`, `.jse`, `.vbe`).</li><li>Inspect allowed `.svg` files structurally for `&lt;script&gt;`, `&lt;foreignObject&gt;`, inline `on*=`, `data:text/html`, and embedded QR codes.</li><li>Harden Windows endpoints with AppLocker/WDAC blocking `mshta.exe`, disabling Windows Script Host (WSH), and enabling PowerShell ScriptBlock Logging (Event 4104).</li><li>Deploy phishing-resistant FIDO2/WebAuthn MFA and device-compliant Conditional Access to neutralize mobile quishing credential harvests.</li><li>Train staff that no legitimate website or CAPTCHA ever requests pressing Win+R, Ctrl+V, or pasting commands into a Terminal.</li></ul>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <details class="faq-item"><summary>Is Reversed Base64 HTML Smuggling Reconstruction safe to analyze in a web browser?</summary><div class="faq-body">Never open suspicious phishing HTML, SVG, or HTA files directly in a browser tab or iframe. Paste or drop them into Lureflint instead, which reads them solely as inert text tokens in client-side memory with zero execution and zero external network requests.</div></details><details class="faq-item"><summary>Which MITRE ATT&amp;CK technique aligns with Reversed Base64 HTML Smuggling Reconstruction?</summary><div class="faq-body">This pattern aligns primarily with T1027 (HIGH baseline risk). Always evaluate actual execution telemetry (such as RunMRU, EDR process trees, or proxy logs) to determine incident severity.</div></details><details class="faq-item"><summary>Why should SOC analysts avoid uploading phishing HTML to public sandboxes?</summary><div class="faq-body">Targeted phishing HTML and SVG attachments often embed recipient email addresses, company names, internal SSO URLs, or invoice metadata. Static local extraction yields the same decoded IOCs and SHA-256 hashes with zero external data exposure.</div></details>
+
+        <h2 id="references">Standards &amp; Authoritative References</h2>
+        <ul><li><a href="https://attack.mitre.org/techniques/T1027/006/" rel="noopener noreferrer" target="_blank">MITRE ATT&amp;CK T1027.006 — HTML Smuggling</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob" rel="noopener noreferrer" target="_blank">MDN Blob &amp; URL.createObjectURL Reference</a></li></ul>
+
+        <h2 id="related">Related Technical Guides</h2>
+        <div class="grid-2"><a class="card" href="../../posts/smuggling-hex-string-decoder/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">HTML Smuggling</span><h3 style="font-size:0.95rem;margin-bottom:4px">Hex-Encoded HTML Smuggling Payload Extraction</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1027.006 &middot; Read &rarr;</span></a><a class="card" href="../../posts/smuggling-decimal-byte-array/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">HTML Smuggling</span><h3 style="font-size:0.95rem;margin-bottom:4px">Decimal Byte-Array Smuggling Inspection</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1027.006 &middot; Read &rarr;</span></a><a class="card" href="../../posts/smuggling-subtract-add-caesar/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">HTML Smuggling</span><h3 style="font-size:0.95rem;margin-bottom:4px">Byte ADD/SUB/ROT Smuggling Evasion</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1140 &middot; Read &rarr;</span></a><a class="card" href="../../posts/smuggling-svg-path-stego/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">HTML Smuggling</span><h3 style="font-size:0.95rem;margin-bottom:4px">HTML Smuggling Payloads Stashed in SVG &lt;path&gt;</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1027.003 &middot; Read &rarr;</span></a><a class="card" href="../../posts/lolbin-powershell-webclient-downloadstring/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">LOLBins &amp; Execution</span><h3 style="font-size:0.95rem;margin-bottom:4px">Net.WebClient DownloadString In-Memory Execution</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1059.001 &middot; Read &rarr;</span></a><a class="card" href="../../posts/lolbin-powershell-executionpolicy-bypass/index.html" style="padding:14px"><span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">LOLBins &amp; Execution</span><h3 style="font-size:0.95rem;margin-bottom:4px">PowerShell -ExecutionPolicy Bypass Flag Analysis</h3><span style="font-size:0.78rem;color:var(--text-muted)">T1059.001 &middot; Read &rarr;</span></a></div>
+      </div>
+
+      <aside class="article-sidebar" aria-label="Article navigation and tools">
+        <div class="side-card">
+          <h3>On This Page</h3>
+          <ul class="toc-list">
+            <li><a href="#quick-answer">Direct Answer</a></li>
+            <li><a href="#specs">Technical Specifications</a></li>
+            <li><a href="#mechanics">In-Browser Smuggling Mechanics &amp; Evasion</a></li>
+            <li><a href="#signature">Inert Sample Snippet</a></li>
+            <li><a href="#detection">Detection Guidance</a></li>
+            <li><a href="#triage">Static Triage Workflow</a></li>
+            <li><a href="#hardening">Hardening Controls</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#related">Related Guides</a></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>Dissect Offline Now</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin:0 0 12px">
+            Zero-upload parsing for <code>.html</code>, <code>.svg</code>, <code>.hta</code>, ClickFix payloads, QR codes, and XOR blobs.
+          </p>
+          <a class="btn btn-primary btn-sm" style="width:100%" href="../../index.html#lure-workbench">Launch Dissector</a>
+        </div>
+        <div class="side-card">
+          <h3>Browse Categories</h3>
+          <ul class="toc-list">
+            <li><a href="../../categories/clickfix-lures/index.html">ClickFix Lures</a></li><li><a href="../../categories/svg-phishing/index.html">Phishing SVG &amp; Quishing</a></li><li><a href="../../categories/html-smuggling/index.html">HTML Smuggling</a></li><li><a href="../../categories/lolbins-execution/index.html">LOLBins &amp; Execution</a></li><li><a href="../../categories/obfuscation-encoding/index.html">Obfuscation &amp; Encoding</a></li><li><a href="../../categories/file-magic-forensics/index.html">File Magic Bytes</a></li><li><a href="../../categories/detection-rules/index.html">Detection Rules</a></li><li><a href="../../categories/soc-playbooks/index.html">SOC Playbooks &amp; Defense</a></li><li><a href="../../categories/tool-comparisons/index.html">Guides &amp; Comparisons</a></li>
+          </ul>
+        </div>
+        
+      </aside>
+    </div>
+  </div>
+</article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="../../index.html" style="margin-bottom:12px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <defs>
+    <linearGradient id="lff-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a"/><stop offset="100%" stop-color="#060a12"/>
+    </linearGradient>
+    <linearGradient id="lff-fl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="lff-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lff-bg)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M9 36 L27 32" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="9.5" cy="36" r="2.2" fill="#f43f5e"/>
+  <path d="M38 28 L54 20" stroke="#22d3ee" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39 32 L55 32" stroke="#10b981" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M38 36 L54 44" stroke="#818cf8" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="32,11 45,32 32,53 19,32" fill="#0b1222" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,11 32,32 19,32" fill="url(#lff-fl)" opacity="0.95"/>
+  <polygon points="32,11 45,32 32,32" fill="url(#lff-fr)" opacity="0.9"/>
+  <polygon points="19,32 32,32 32,53" fill="#0891b2" opacity="0.68"/>
+  <polygon points="32,32 45,32 32,53" fill="#1e3a5f" opacity="0.9"/>
+  <polygon points="32,26 36.5,32 32,38 27.5,32" fill="#f8fafc"/>
+</svg>
+            <span>Lure<span class="brand-accent">flint</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:340px;margin:0 0 14px">
+            Free, 100% client-side static lure dissector for SOC analysts. Inspect HTML smuggling, weaponized <code>.svg</code> attachments, ClickFix fake-CAPTCHA payloads, and <code>.hta</code> files with zero execution and zero upload telemetry.
+          </p>
+          <span class="pill pill-safe">Zero-Upload • Inert AST • Offline QR</span>
+          <div class="footer-support"><a class="btn btn-donate btn-sm" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Donate via PayPal</span></a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Core Tools</h4>
+          <ul>
+            <li><a href="../../tools/clickfix-decoder/index.html">ClickFix Payload Decoder</a></li>
+            <li><a href="../../tools/svg-phishing-analyzer/index.html">SVG Phishing Analyzer</a></li>
+            <li><a href="../../tools/html-smuggling-extractor/index.html">HTML Smuggling Extractor</a></li>
+            <li><a href="../../tools/qr-code-decoder/index.html">Offline Phishing QR Decoder</a></li>
+            <li><a href="../../tools/hta-deobfuscator/index.html">HTA Static Deobfuscator</a></li>
+            <li><a href="../../tools/xor-brute-forcer/index.html">XOR Magic-Byte Brute Forcer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Knowledge Base</h4>
+          <ul>
+            <li><a href="../../guides/index.html">All 520+ Security Guides</a></li>
+            <li><a href="../../categories/clickfix-lures/index.html">ClickFix Lure Families</a></li>
+            <li><a href="../../categories/svg-phishing/index.html">SVG &amp; Quishing Vectors</a></li>
+            <li><a href="../../categories/html-smuggling/index.html">HTML Smuggling Primitives</a></li>
+            <li><a href="../../categories/detection-rules/index.html">YARA, Sigma &amp; KQL Rules</a></li>
+            <li><a href="../../samples/index.html">Safe Test Fixtures</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Governance</h4>
+          <ul>
+            <li><a href="../../about/index.html">About Lureflint</a></li>
+            <li><a href="../../methodology/index.html">Static Parsing Methodology</a></li>
+            <li><a href="../../editorial-policy/index.html">Editorial Policy</a></li>
+            <li><a href="../../privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="../../terms/index.html">Terms of Service</a></li>
+            <li><a href="../../cookie-policy/index.html">Cookie &amp; Ad Policy</a></li>
+            <li><a href="../../disclaimer/index.html">Defensive Use Disclaimer</a></li>
+            <li><a href="../../security/index.html">Security Policy</a></li>
+            <li><a href="../../contact/index.html">Contact</a></li>
+            <li><a href="../../sitemap/index.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lureflint Security Research. Built strictly for authorized defensive analysis and education. &middot; Developed by <a class="dev-credit" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">Xpert4Cyber</a></span>
+        <span><a href="../../faq/index.html">FAQ</a> &middot; <a href="../../changelog/index.html">Changelog</a> &middot; <a href="../../feed.xml">RSS Feed</a> &middot; <a href="../../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Percentage / Progress Go-To-Top Button -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top (0% scrolled)" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 58 58" aria-hidden="true">
+      <defs>
+        <linearGradient id="lf-scroll-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="50%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-track" cx="29" cy="29" r="25"/>
+      <circle class="ring-fill" cx="29" cy="29" r="25"/>
+    </svg>
+    <span class="scroll-top-inner">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+      <span class="scroll-pct">0%</span>
+    </span>
+  </button>
+
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>

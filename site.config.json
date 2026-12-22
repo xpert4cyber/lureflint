@@ -2,9 +2,9 @@
   "brandName": "Lureflint",
   "tagline": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector",
   "shortTagline": "Offline Static Lure Dissector",
-  "domain": "https://lureflint.github.io",
+  "domain": "https://www.lureflint.com",
   "basePath": "",
-  "repoUrl": "https://github.com/lureflint/lureflint.github.io",
+  "repoUrl": "https://github.com/xpert4cyber/lureflint",
   "contactEmail": "xpert4cyber@gmail.com",
   "securityEmail": "xpert4cyber@gmail.com",
   "formsubmitAction": "https://formsubmit.co/xpert4cyber@gmail.com",
@@ -34,7 +34,7 @@
   "rolloutWave": "all",
   "postsPerHubPage": 24,
   "social": {
-    "github": "https://github.com/lureflint",
+    "github": "https://github.com/xpert4cyber",
     "x": ""
   }
 }

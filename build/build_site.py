@@ -1321,6 +1321,12 @@ def main():
     # 11. SEO / GEO / AEO / GitHub Pages Root Artifacts
     write_file(os.path.join(ROOT, ".nojekyll"), "")
 
+    # Auto-write CNAME for custom domains (non-github.io)
+    from urllib.parse import urlparse
+    host = urlparse(domain).hostname or ""
+    if host and not host.endswith(".github.io"):
+        write_file(os.path.join(ROOT, "CNAME"), host + "\n")
+
     # Partitioned XML Sitemaps (no deprecated priority/changefreq!)
     def make_urlset(entries):
         lines = ['<?xml version="1.0" encoding="UTF-8"?>',

@@ -3,32 +3,32 @@
 > Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector. 100% client-side, zero-execution, zero-upload static analyzer for SOC analysts.
 
 ## Core Tools
-- [Static Lure Dissector](https://lureflint.github.io/): All-in-one HTML smuggling, phishing SVG, ClickFix, HTA, QR, XOR, magic-byte & SHA-256 workbench.
-- [ClickFix Payload Decoder](https://lureflint.github.io/tools/clickfix-decoder/): Decode fake-CAPTCHA navigator.clipboard.writeText & execCommand('copy') lures plus obfuscated PowerShell/MSHTA IOCs offline.
-- [SVG Phishing Analyzer](https://lureflint.github.io/tools/svg-phishing-analyzer/): Inspect weaponized .svg attachments safely as inert tokens: <script>, <foreignObject>, onload=, data:text/html;base64 & SMIL.
-- [HTML Smuggling Extractor](https://lureflint.github.io/tools/html-smuggling-extractor/): Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.
-- [HTA Static Deobfuscator](https://lureflint.github.io/tools/hta-deobfuscator/): Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.
-- [Offline Phishing QR Decoder](https://lureflint.github.io/tools/qr-code-decoder/): Decode vector SVG (<rect>/<path>) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.
-- [PowerShell -enc Decoder](https://lureflint.github.io/tools/powershell-enc-decoder/): Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.
-- [XOR Magic-Byte Brute Forcer](https://lureflint.github.io/tools/xor-brute-forcer/): Test single-byte XOR keys (0x01–0xFF) offline against obfuscated Base64 or hex blobs, auto-ranked by MZ/ZIP/ISO/LNK headers.
-- [File Magic Bytes Identifier](https://lureflint.github.io/tools/magic-bytes-identifier/): Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.
-- [SHA-256 / SHA-1 / MD5 Hasher](https://lureflint.github.io/tools/sha256-hash-calculator/): Compute FIPS 180-4 SHA-256, SHA-1, and MD5 hashes locally in browser memory — zero uploads, works over file:// too.
-- [IOC & URL Defanger](https://lureflint.github.io/tools/ioc-url-defanger/): Defang phishing URLs, domains, IPv4 addresses, and email addresses cleanly (hxxps://, [.], [@]) for tickets and advisories.
+- [Static Lure Dissector](https://www.lureflint.com/): All-in-one HTML smuggling, phishing SVG, ClickFix, HTA, QR, XOR, magic-byte & SHA-256 workbench.
+- [ClickFix Payload Decoder](https://www.lureflint.com/tools/clickfix-decoder/): Decode fake-CAPTCHA navigator.clipboard.writeText & execCommand('copy') lures plus obfuscated PowerShell/MSHTA IOCs offline.
+- [SVG Phishing Analyzer](https://www.lureflint.com/tools/svg-phishing-analyzer/): Inspect weaponized .svg attachments safely as inert tokens: <script>, <foreignObject>, onload=, data:text/html;base64 & SMIL.
+- [HTML Smuggling Extractor](https://www.lureflint.com/tools/html-smuggling-extractor/): Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.
+- [HTA Static Deobfuscator](https://www.lureflint.com/tools/hta-deobfuscator/): Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.
+- [Offline Phishing QR Decoder](https://www.lureflint.com/tools/qr-code-decoder/): Decode vector SVG (<rect>/<path>) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.
+- [PowerShell -enc Decoder](https://www.lureflint.com/tools/powershell-enc-decoder/): Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.
+- [XOR Magic-Byte Brute Forcer](https://www.lureflint.com/tools/xor-brute-forcer/): Test single-byte XOR keys (0x01–0xFF) offline against obfuscated Base64 or hex blobs, auto-ranked by MZ/ZIP/ISO/LNK headers.
+- [File Magic Bytes Identifier](https://www.lureflint.com/tools/magic-bytes-identifier/): Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.
+- [SHA-256 / SHA-1 / MD5 Hasher](https://www.lureflint.com/tools/sha256-hash-calculator/): Compute FIPS 180-4 SHA-256, SHA-1, and MD5 hashes locally in browser memory — zero uploads, works over file:// too.
+- [IOC & URL Defanger](https://www.lureflint.com/tools/ioc-url-defanger/): Defang phishing URLs, domains, IPv4 addresses, and email addresses cleanly (hxxps://, [.], [@]) for tickets and advisories.
 
 ## Knowledge Base Categories
-- [ClickFix Lures](https://lureflint.github.io/categories/clickfix-lures/): Fake-CAPTCHA, clipboard-hijack, Win+R, macOS Terminal, and social-engineering execution lures dissected statically.
-- [Phishing SVG & Quishing](https://lureflint.github.io/categories/svg-phishing/): Weaponized .svg attachments, <foreignObject>, onload= handlers, data:text/html;base64 URIs, SMIL tricks, and local QR quishing analysis.
-- [HTML Smuggling](https://lureflint.github.io/categories/html-smuggling/): Blob/Uint8Array assembly, atob() chunking, XOR/RC4/AES smuggling, ISO/VHD/LNK MoTW bypasses, and magic-byte SHA-256 triage.
-- [LOLBins & Execution](https://lureflint.github.io/categories/lolbins-execution/): PowerShell, MSHTA, CMD, rundll32, regsvr32, certutil, osascript, and 70 living-off-the-land execution primitives.
-- [Obfuscation & Encoding](https://lureflint.github.io/categories/obfuscation-encoding/): Base64, XOR, RC4, AES WebCrypto, JSFuck, Packer, Unicode homoglyphs, anti-DevTools, and static deobfuscation techniques.
-- [File Magic Bytes](https://lureflint.github.io/categories/file-magic-forensics/): Exact hex signatures, offsets, MIME mismatches, ISO/VHD/MZ/ZIP/LNK detection, polyglots, and Shannon entropy reference.
-- [Detection Rules](https://lureflint.github.io/categories/detection-rules/): Ready-to-deploy YARA rules, Sigma YAML, Defender KQL, Splunk SPL, Elastic EQL, Suricata, Zeek, ASR, and SEG policies.
-- [SOC Playbooks & Defense](https://lureflint.github.io/categories/soc-playbooks/): Tier-1/Tier-2 triage workflows, RunMRU & MotW forensics, GPO/Intune/CSP/WDAC hardening, and zero-leak IR procedures.
-- [Guides & Comparisons](https://lureflint.github.io/categories/tool-comparisons/): Tool comparisons (vs CyberChef, Notepad++, sandboxes), micro-tool guides, static parser architecture, and self-hosting.
+- [ClickFix Lures](https://www.lureflint.com/categories/clickfix-lures/): Fake-CAPTCHA, clipboard-hijack, Win+R, macOS Terminal, and social-engineering execution lures dissected statically.
+- [Phishing SVG & Quishing](https://www.lureflint.com/categories/svg-phishing/): Weaponized .svg attachments, <foreignObject>, onload= handlers, data:text/html;base64 URIs, SMIL tricks, and local QR quishing analysis.
+- [HTML Smuggling](https://www.lureflint.com/categories/html-smuggling/): Blob/Uint8Array assembly, atob() chunking, XOR/RC4/AES smuggling, ISO/VHD/LNK MoTW bypasses, and magic-byte SHA-256 triage.
+- [LOLBins & Execution](https://www.lureflint.com/categories/lolbins-execution/): PowerShell, MSHTA, CMD, rundll32, regsvr32, certutil, osascript, and 70 living-off-the-land execution primitives.
+- [Obfuscation & Encoding](https://www.lureflint.com/categories/obfuscation-encoding/): Base64, XOR, RC4, AES WebCrypto, JSFuck, Packer, Unicode homoglyphs, anti-DevTools, and static deobfuscation techniques.
+- [File Magic Bytes](https://www.lureflint.com/categories/file-magic-forensics/): Exact hex signatures, offsets, MIME mismatches, ISO/VHD/MZ/ZIP/LNK detection, polyglots, and Shannon entropy reference.
+- [Detection Rules](https://www.lureflint.com/categories/detection-rules/): Ready-to-deploy YARA rules, Sigma YAML, Defender KQL, Splunk SPL, Elastic EQL, Suricata, Zeek, ASR, and SEG policies.
+- [SOC Playbooks & Defense](https://www.lureflint.com/categories/soc-playbooks/): Tier-1/Tier-2 triage workflows, RunMRU & MotW forensics, GPO/Intune/CSP/WDAC hardening, and zero-leak IR procedures.
+- [Guides & Comparisons](https://www.lureflint.com/categories/tool-comparisons/): Tool comparisons (vs CyberChef, Notepad++, sandboxes), micro-tool guides, static parser architecture, and self-hosting.
 
 ## Documentation & Policies
-- [Methodology](https://lureflint.github.io/methodology/)
-- [About](https://lureflint.github.io/about/)
-- [Privacy Policy](https://lureflint.github.io/privacy-policy/)
-- [Security Policy](https://lureflint.github.io/security/)
-- [HTML Sitemap](https://lureflint.github.io/sitemap/)
+- [Methodology](https://www.lureflint.com/methodology/)
+- [About](https://www.lureflint.com/about/)
+- [Privacy Policy](https://www.lureflint.com/privacy-policy/)
+- [Security Policy](https://www.lureflint.com/security/)
+- [HTML Sitemap](https://www.lureflint.com/sitemap/)

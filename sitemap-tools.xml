@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lureflint.github.io/tools/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/clickfix-decoder/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/svg-phishing-analyzer/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/html-smuggling-extractor/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/hta-deobfuscator/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/qr-code-decoder/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/powershell-enc-decoder/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/xor-brute-forcer/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/magic-bytes-identifier/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/sha256-hash-calculator/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://lureflint.github.io/tools/ioc-url-defanger/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/clickfix-decoder/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/svg-phishing-analyzer/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/html-smuggling-extractor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/hta-deobfuscator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/qr-code-decoder/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/powershell-enc-decoder/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/xor-brute-forcer/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/magic-bytes-identifier/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/sha256-hash-calculator/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.lureflint.com/tools/ioc-url-defanger/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

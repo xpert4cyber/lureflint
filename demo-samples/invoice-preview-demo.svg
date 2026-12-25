@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400" onload="void(0)">
+  <!-- 100% BENIGN SYNTHETIC PHISHING SVG FIXTURE -->
+  <title>Q4 Remittance Statement (Demo Fixture)</title>
+  <rect width="600" height="400" fill="#f8fafc"/>
+  <text x="40" y="60" font-size="22" fill="#0f172a">Secure PDF Viewer — Demo</text>
+  <a xlink:href="data:text/html;base64,PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PGgzPlN5bnRoZXRpYyBEb2N1bWVudCBQcmV2aWV3IChTYWZlIEZpeHR1cmUpPC9oMz48Zm9ybSBhY3Rpb249Imh0dHBzOi8vc3NvLXZlcmlmeS1kZW1vLmludmFsaWQvbG9naW4iPjxpbnB1dCBuYW1lPSJlbWFpbCIgdHlwZT0iZW1haWwiPjwvZm9ybT48c2NyaXB0PnZhciB1ID0gYXRvYigiYUhSMGNITTZMeTlzYjJkcGJpMWtaVzF2TG1sdWRtRnNhV1F2WVhWMGFBPT0iKTs8L3NjcmlwdD48L2JvZHk+PC9odG1sPg==">
+    <rect x="40" y="100" width="240" height="48" rx="8" fill="#0284c7"/>
+    <text x="72" y="131" fill="#ffffff" font-size="16">Open Protected Statement</text>
+  </a>
+  <foreignObject x="40" y="180" width="520" height="160">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <p>Embedded XHTML container for static parser demonstration.</p>
+      <a href="https://redirect-demo.invalid/doc?ref=42">Continue</a>
+    </div>
+  </foreignObject>
+  <script><![CDATA[
+    var msg = atob("aHR0cHM6Ly9iZWFjb24tZGVtby5pbnZhbGlkL3BpeGVs");
+  ]]></script>
+</svg>

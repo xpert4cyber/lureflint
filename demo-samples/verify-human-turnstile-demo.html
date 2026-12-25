@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Security Verification — Synthetic Demo</title></head>
+<body>
+  <!-- 100% BENIGN SYNTHETIC TEST FIXTURE (Write-Host only, .invalid domain) -->
+  <h1>Verify you are human</h1>
+  <p>Cloudflare Turnstile Ray ID: DEMO-88412A</p>
+  <ol>
+    <li>Press <strong>Win + R</strong> on your keyboard.</li>
+    <li>Press <strong>Ctrl + V</strong> to paste the verification command.</li>
+    <li>Press <strong>Enter</strong> to complete verification.</li>
+  </ol>
+  <button id="verify">I am not a robot</button>
+  <script>
+    const p1 = "powershell.exe -NoProfile -WindowStyle Hidden ";
+    const p2 = "-ExecutionPolicy Bypass -EncodedCommand ";
+    const p3 = "VwByAGkAdABlAC0ASABvAHMAdAAgACcATAB1AHIAZQBmAGwAaQBuAHQAIABiAGUAbgBpAGcAbgAgAEMAbABpAGMAawBGAGkAeAAgAGQAZQBtAG8AJwAgADsAIAAjACAAdABhAHIAZwBlAHQAOgAgAGgAdAB0AHAAcwA6AC8ALwBkAGUAbQBvAC0AdABlAGwAZQBtAGUAdAByAHkALgBpAG4AdgBhAGwAaQBkAC8AYwBoAGUAYwBrAA==";
+    const cmd = p1 + p2 + p3;
+    document.getElementById("verify").addEventListener("click", () => {
+      navigator.clipboard.writeText(cmd);
+    });
+  </script>
+</body>
+</html>

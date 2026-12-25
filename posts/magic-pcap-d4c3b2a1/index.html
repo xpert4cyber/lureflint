@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#060a12">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>PCAP Packet Capture Magic (LE/BE) (Offline Analysis)</title>
-  <meta name="description" content="Verify timestamps in UTC when building incident timelines. Lists hex signature D4 C3 B2 A1 at offset 0x0000 for .pcap smuggling triage.">
+  <title>PCAP Packet Capture Magic (LE/BE) (Offline)</title>
+  <meta name="description" content="Verify timestamps in UTC when building incident timelines. Magic bytes D4 C3 B2 A1 at 0x0000 (.pcap).">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/">
   <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://www.lureflint.com/feed.xml">
@@ -20,19 +20,19 @@
   <meta property="og:site_name" content="Lureflint">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="PCAP Packet Capture Magic (LE/BE) (Offline Analysis)">
-  <meta property="og:description" content="Verify timestamps in UTC when building incident timelines. Lists hex signature D4 C3 B2 A1 at offset 0x0000 for .pcap smuggling triage.">
+  <meta property="og:title" content="PCAP Packet Capture Magic (LE/BE) (Offline)">
+  <meta property="og:description" content="Verify timestamps in UTC when building incident timelines. Magic bytes D4 C3 B2 A1 at 0x0000 (.pcap).">
   <meta property="og:url" content="https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/">
   <meta property="og:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PCAP Packet Capture Magic (LE/BE) (Offline Analysis)">
-  <meta name="twitter:description" content="Verify timestamps in UTC when building incident timelines. Lists hex signature D4 C3 B2 A1 at offset 0x0000 for .pcap smuggling triage.">
+  <meta name="twitter:title" content="PCAP Packet Capture Magic (LE/BE) (Offline)">
+  <meta name="twitter:description" content="Verify timestamps in UTC when building incident timelines. Magic bytes D4 C3 B2 A1 at 0x0000 (.pcap).">
   <meta name="twitter:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
-  <meta property="article:published_time" content="2026-11-02"><meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:published_time" content="2026-11-04"><meta property="article:modified_time" content="2026-12-10">
   <link rel="stylesheet" href="../../assets/css/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.lureflint.com/#org", "name": "Lureflint Security Research", "url": "https://www.lureflint.com/", "logo": {"@type": "ImageObject", "url": "https://www.lureflint.com/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://www.lureflint.com/#website", "url": "https://www.lureflint.com/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://www.lureflint.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://www.lureflint.com/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebPage", "@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#webpage", "url": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/", "name": "PCAP Packet Capture Magic (LE/BE) (Offline Analysis)", "description": "Verify timestamps in UTC when building incident timelines. Lists hex signature D4 C3 B2 A1 at offset 0x0000 for .pcap smuggling triage.", "isPartOf": {"@id": "https://www.lureflint.com/#website"}, "breadcrumb": {"@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lureflint.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.lureflint.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "File Magic Bytes", "item": "https://www.lureflint.com/categories/file-magic-forensics/"}, {"@type": "ListItem", "position": 4, "name": "PCAP Packet Capture Magic (LE/BE)", "item": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/"}]}, {"@type": "TechArticle", "headline": "PCAP Packet Capture Magic (LE/BE)", "description": "Verify timestamps in UTC when building incident timelines. Lists hex signature D4 C3 B2 A1 at offset 0x0000 for .pcap smuggling triage.", "datePublished": "2026-11-02", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Lureflint Threat Research Team", "url": "https://www.lureflint.com/about/"}, "publisher": {"@id": "https://www.lureflint.com/#org"}, "mainEntityOfPage": {"@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#webpage"}, "articleSection": "File Magic Bytes", "inLanguage": "en", "image": "https://www.lureflint.com/assets/svg/og-image.svg", "proficiencyLevel": "Intermediate"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.lureflint.com/#org", "name": "Lureflint Security Research", "url": "https://www.lureflint.com/", "foundingDate": "2026-12-01", "logo": {"@type": "ImageObject", "url": "https://www.lureflint.com/assets/icons/icon-512.png", "width": 512, "height": 512}, "contactPoint": {"@type": "ContactPoint", "email": "xpert4cyber@gmail.com", "contactType": "security and support", "url": "https://www.lureflint.com/contact/"}, "sameAs": ["https://github.com/xpert4cyber", "https://www.xpert4cyber.com"]}, {"@type": "WebSite", "@id": "https://www.lureflint.com/#website", "url": "https://www.lureflint.com/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://www.lureflint.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://www.lureflint.com/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebPage", "@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#webpage", "url": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/", "name": "PCAP Packet Capture Magic (LE/BE) (Offline)", "description": "Verify timestamps in UTC when building incident timelines. Magic bytes D4 C3 B2 A1 at 0x0000 (.pcap).", "isPartOf": {"@id": "https://www.lureflint.com/#website"}, "breadcrumb": {"@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lureflint.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.lureflint.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "File Magic Bytes", "item": "https://www.lureflint.com/categories/file-magic-forensics/"}, {"@type": "ListItem", "position": 4, "name": "PCAP Packet Capture Magic (LE/BE)", "item": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/"}]}, {"@type": "TechArticle", "headline": "PCAP Packet Capture Magic (LE/BE)", "description": "Verify timestamps in UTC when building incident timelines. Magic bytes D4 C3 B2 A1 at 0x0000 (.pcap).", "datePublished": "2026-11-04", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "Lureflint Threat Research Team", "url": "https://www.lureflint.com/about/"}, "publisher": {"@id": "https://www.lureflint.com/#org"}, "mainEntityOfPage": {"@id": "https://www.lureflint.com/posts/magic-pcap-d4c3b2a1/#webpage"}, "articleSection": "File Magic Bytes", "inLanguage": "en", "image": "https://www.lureflint.com/assets/svg/og-image.svg", "proficiencyLevel": "Intermediate"}]}</script>
   
   
 </head>
@@ -106,14 +106,14 @@
         <h1>PCAP Packet Capture Magic (LE/BE)</h1>
         <div class="article-byline">
           <span>By <strong>Lureflint Threat Research Team</strong></span>
-          <span>Published <time datetime="2026-11-02">2026-11-02</time></span>
-          <span>Updated <time datetime="2026-12-08">2026-12-08</time></span>
+          <span>Published <time datetime="2026-11-04">2026-11-04</time></span>
+          <span>Updated <time datetime="2026-12-10">2026-12-10</time></span>
           <span>Static Analysis Reference</span>
         </div>
 
         <div class="direct-answer" id="quick-answer">
           <div class="direct-answer-label">Direct Answer &bull; Executive Summary</div>
-          <p>PCAP Packet Capture Magic (LE/BE) maps to T1040 (LOW severity). Verify timestamps in UTC when building incident timelines. During static triage, used when correlating clickfix staging http requests with endpoint logs, keeping untrusted artifacts completely offline inside an inert text parser rather than executing them or uploading victim data to public sandboxes.</p>
+          <p>PCAP Packet Capture Magic (LE/BE) (T1040, LOW risk): Verify timestamps in UTC when building incident timelines. Recommended check: Used when correlating ClickFix staging HTTP requests with endpoint logs.</p>
         </div>
 
         
@@ -156,16 +156,16 @@
         
 
         <h2 id="triage">Step-by-Step Static Triage Workflow</h2>
-        <ol><li>Compute the artifact's SHA-256 hash locally before renaming or exporting evidence.</li><li>Open the hex dump preview and inspect offset <code>0x0000</code> for bytes <code>D4 C3 B2 A1</code>.</li><li>Compare the detected magic format against the declared MIME type and `.download` filename extension.</li><li>If magic bytes do not match at offset 0, run Lureflint's single-byte XOR brute-forcer (0x01–0xFF) and scan secondary offsets.</li><li>Save carved payloads exclusively with a `.bin.defanged` suffix so accidental double-clicks cannot execute them.</li></ol>
+        <ol><li>Compute the artifact's SHA-256 hash locally before renaming or exporting evidence.</li><li>Open the hex dump preview and inspect offset <code>0x0000</code> for bytes <code>D4 C3 B2 A1</code>.</li><li>Compare the detected magic format against the declared MIME type and <code>.download</code> filename extension.</li><li>If magic bytes do not match at offset 0, run Lureflint's single-byte XOR brute-forcer (0x01–0xFF) and scan secondary offsets.</li><li>Save carved payloads exclusively with a <code>.bin.defanged</code> suffix so accidental double-clicks cannot execute them.</li></ol>
         <div style="margin:18px 0">
           <a class="btn btn-primary" href="../../index.html#lure-workbench">Open in Lureflint Static Dissector &rarr;</a>
         </div>
 
         <h2 id="hardening">Defensive Hardening &amp; Controls</h2>
-        <ul><li>Block or quarantine high-risk inbound email attachments (`.hta`, `.svgz`, `.iso`, `.vhd`, `.vhdx`, `.lnk`, `.wsf`, `.jse`, `.vbe`).</li><li>Inspect allowed `.svg` files structurally for `&lt;script&gt;`, `&lt;foreignObject&gt;`, inline `on*=`, `data:text/html`, and embedded QR codes.</li><li>Harden Windows endpoints with AppLocker/WDAC blocking `mshta.exe`, disabling Windows Script Host (WSH), and enabling PowerShell ScriptBlock Logging (Event 4104).</li><li>Deploy phishing-resistant FIDO2/WebAuthn MFA and device-compliant Conditional Access to neutralize mobile quishing credential harvests.</li><li>Train staff that no legitimate website or CAPTCHA ever requests pressing Win+R, Ctrl+V, or pasting commands into a Terminal.</li></ul>
+        <ul><li>Validate raw bytes D4 C3 B2 A1 at offset 0x0000 rather than trusting .pcap extensions.</li><li>Scan secondary offsets and trailing bytes past EOF markers to expose polyglots.</li><li>Flag declared MIME vs magic-byte mismatches inside email gateways and proxy logs.</li><li>Correlate unknown magic headers with Shannon entropy (&gt;7.5 indicates encrypted or compressed blobs).</li></ul>
 
         <h2 id="faq">Frequently Asked Questions</h2>
-        <details class="faq-item"><summary>Is PCAP Packet Capture Magic (LE/BE) safe to analyze in a web browser?</summary><div class="faq-body">Never open suspicious phishing HTML, SVG, or HTA files directly in a browser tab or iframe. Paste or drop them into Lureflint instead, which reads them solely as inert text tokens in client-side memory with zero execution and zero external network requests.</div></details><details class="faq-item"><summary>Which MITRE ATT&amp;CK technique aligns with PCAP Packet Capture Magic (LE/BE)?</summary><div class="faq-body">This pattern aligns primarily with T1040 (LOW baseline risk). Always evaluate actual execution telemetry (such as RunMRU, EDR process trees, or proxy logs) to determine incident severity.</div></details><details class="faq-item"><summary>Why should SOC analysts avoid uploading phishing HTML to public sandboxes?</summary><div class="faq-body">Targeted phishing HTML and SVG attachments often embed recipient email addresses, company names, internal SSO URLs, or invoice metadata. Static local extraction yields the same decoded IOCs and SHA-256 hashes with zero external data exposure.</div></details>
+        <details class="faq-item"><summary>How do analysts recognize PCAP Packet Capture Magic (LE/BE)?</summary><div class="faq-body">Verify timestamps in UTC when building incident timelines. Primary indicator to inspect: 0x0000 (aligned with T1040, LOW risk).</div></details><details class="faq-item"><summary>What is the best detection focus for D4 C3 B2 A1?</summary><div class="faq-body">Used when correlating ClickFix staging HTTP requests with endpoint logs. Cross-check static findings against endpoint telemetry (.pcap) before initiating containment.</div></details><details class="faq-item"><summary>Should magic pcap d4c3b2a1 samples be opened in a live browser?</summary><div class="faq-body">No. Tokenize suspect artifacts strictly as inert text offline rather than opening them in tabs or iframes; pivot locally computed SHA-256 digests inside internal EDR/SIEM tools.</div></details>
 
         <h2 id="references">Standards &amp; Authoritative References</h2>
         <ul><li><a href="https://www.iana.org/assignments/media-types/media-types.xhtml" rel="noopener noreferrer" target="_blank">IANA Media Types Registry</a></li><li><a href="https://ecma-international.org/publications-and-standards/standards/ecma-119/" rel="noopener noreferrer" target="_blank">ECMA-119 / ISO-9660 Volume Structure Standard</a></li></ul>

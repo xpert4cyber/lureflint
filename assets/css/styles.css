@@ -64,6 +64,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
@@ -207,6 +208,7 @@ img, svg { max-width: 100%; }
   font-weight: 500;
   padding: 8px 13px;
   border-radius: var(--radius-xs);
+  white-space: nowrap;
   transition: background 0.18s ease, color 0.18s ease;
 }
 .nav-links a:hover, .nav-links a.active {
@@ -251,6 +253,7 @@ img, svg { max-width: 100%; }
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  max-width: 100%;
 }
 .btn-primary {
   background: linear-gradient(135deg, #06b6d4, #22d3ee);
@@ -449,6 +452,7 @@ textarea.form-control { min-height: 150px; resize: vertical; }
 .pulse-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--emerald);
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
@@ -757,6 +761,7 @@ textarea.form-control { min-height: 150px; resize: vertical; }
   gap: 12px;
 }
 .kpi-card {
+  min-width: 0;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -826,6 +831,7 @@ textarea.form-control { min-height: 150px; resize: vertical; }
 
 /* Finding Cards & Code Blocks */
 .finding-card {
+  min-width: 0;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-left: 4px solid var(--cyan);
@@ -868,8 +874,10 @@ textarea.form-control { min-height: 150px; resize: vertical; }
 
 .code-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   background: #0d1629;
   border: 1px solid var(--border);
   border-bottom: 0;
@@ -933,6 +941,7 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
 .card {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -980,10 +989,42 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
 
 /* Chain Decoder Micro-Workbench */
 .decoder-box {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-bright);
   border-radius: var(--radius);
   padding: 22px;
+}
+.decoder-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.decoder-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+.decoder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.decoder-op {
+  flex: 1 1 230px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+.decoder-key {
+  flex: 0 1 155px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px;
 }
 .decoder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
 .decoder-textarea {
@@ -1094,7 +1135,9 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
   border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
+.article-main a { overflow-wrap: anywhere; }
 
 .article-sidebar {
   position: sticky;
@@ -1228,6 +1271,7 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
   gap: 32px;
   margin-bottom: 36px;
 }
+.footer-col { min-width: 0; }
 .footer-col h4 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1256,7 +1300,7 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
 .scroll-top-btn {
   position: fixed;
   right: 22px;
-  bottom: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
   width: 58px;
   height: 58px;
   padding: 0;
@@ -1343,9 +1387,12 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
   position: fixed;
   top: var(--nav-h);
   left: 0; right: 0;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--bg-card);
   border-bottom: 1px solid var(--border);
-  padding: 14px 20px 20px;
+  padding: 14px 20px calc(20px + env(safe-area-inset-bottom));
   box-shadow: var(--shadow);
   z-index: 890;
 }
@@ -1375,30 +1422,44 @@ td code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan);
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .nav-cta-desktop { display: none; }
+  .nav-links a { padding: 8px 10px; font-size: 0.89rem; }
+}
+
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { max-width: 620px; margin: 0 auto; }
+  .hero-visual { width: 100%; max-width: 620px; margin: 0 auto; }
   .summary-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .article-layout { grid-template-columns: 1fr; }
   .article-sidebar { position: static; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
-  .nav-cta-desktop { display: none; }
 }
 
 @media (max-width: 820px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
+  .icon-btn { width: 44px; height: 44px; }
+  .form-control, .search-input, .lure-textarea, .decoder-textarea { font-size: 16px; }
+  .decoder-controls { width: 100%; }
+  .decoder-op { flex: 1 1 100%; width: 100%; }
+  .decoder-key { flex: 1 1 150px; }
   .grid-3, .grid-2, .decoder-grid { grid-template-columns: 1fr; }
   .article-main { padding: 22px 20px; }
   .brand-tag { display: none; }
 }
 
 @media (max-width: 520px) {
+  .container { padding: 0 16px; }
   .kpi-grid, .grid-4, .footer-grid { grid-template-columns: 1fr; }
   .header-donate { display: none; }
-  .scroll-top-btn { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .decoder-box { padding: 16px; }
+  .decoder-key { flex: 1 1 100%; width: 100%; }
+  .decoder-controls .btn { flex: 1 1 auto; }
+  .workbench-top, .sample-bar, .input-area-wrap, .results-shell { padding-left: 14px; padding-right: 14px; }
+  .scroll-top-btn { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
   .scroll-top-btn svg.progress-ring { width: 52px; height: 52px; }
   .hero { padding: 28px 0 24px; }
 }

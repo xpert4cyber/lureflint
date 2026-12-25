@@ -167,7 +167,7 @@ def render_page(cfg, *, rel, canonical_path, title, description, body_html,
                 extra_head="", date_published=None, date_modified=None):
     domain = cfg["domain"].rstrip("/")
     canonical_url = domain + canonical_path
-    og_image = domain + "/assets/svg/og-image.svg"
+    og_image = domain + "/assets/images/og-image.png"
     brand = cfg["brandName"]
     adsense_script = ""
     if cfg.get("adsenseEnabled") and cfg.get("adsensePublisherId"):
@@ -265,12 +265,15 @@ def render_page(cfg, *, rel, canonical_path, title, description, body_html,
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical_url)}">
   <meta property="og:image" content="{esc(og_image)}">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lureflint — Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{esc(og_image)}">
+  <meta name="twitter:image:alt" content="Lureflint — Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector">
   {article_meta}
   <link rel="stylesheet" href="{rel}assets/css/styles.css">
   {ld_block}

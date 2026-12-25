@@ -244,13 +244,13 @@ def quick_decoder_markup(default_op="b64-utf16"):
         for v, lbl in ops
     )
     return f'''<div class="decoder-box">
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-    <h3 style="margin:0;font-family:var(--font-display)">Offline Quick Decoder Workbench</h3>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+  <div class="decoder-head">
+    <h3>Offline Quick Decoder Workbench</h3>
+    <div class="decoder-controls">
       <label for="dec-op" class="sr-only">Transform Operation</label>
-      <select id="dec-op" class="search-input" style="flex:0 0 auto;padding:8px 12px">{opts_html}</select>
+      <select id="dec-op" class="search-input decoder-op">{opts_html}</select>
       <label for="dec-key" class="sr-only">Optional XOR Key</label>
-      <input id="dec-key" class="search-input" type="text" placeholder="XOR key (e.g. 0x42)" style="width:155px;flex:0 0 auto;padding:8px 12px">
+      <input id="dec-key" class="search-input decoder-key" type="text" placeholder="XOR key (e.g. 0x42)">
       <button type="button" id="dec-run" class="btn btn-primary btn-sm">Transform</button>
       <button type="button" id="dec-copy" class="btn btn-secondary btn-sm">Copy Output</button>
     </div>
@@ -761,7 +761,7 @@ def render_post_page(cfg, post, all_posts, by_cat):
             "mainEntityOfPage": {"@id": cfg["domain"].rstrip("/") + canonical_path + "#webpage"},
             "articleSection": post["cat_name"],
             "inLanguage": cfg["language"],
-            "image": cfg["domain"].rstrip("/") + "/assets/svg/og-image.svg",
+            "image": cfg["domain"].rstrip("/") + "/assets/images/og-image.png",
             "proficiencyLevel": "Intermediate",
         }
     ]

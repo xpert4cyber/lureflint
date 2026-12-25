@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#060a12">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>ClickFix Fake-CAPTCHA Decoder — Offline PowerShell &amp; MSHTA Extractor | Lureflint</title>
-  <meta name="description" content="Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.">
+  <title>ClickFix Decoder: Offline PS &amp; MSHTA Extractor | Lureflint</title>
+  <meta name="description" content="Decode fake-CAPTCHA clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus PowerShell/MSHTA IOCs offline with zero uploads.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://www.lureflint.com/tools/clickfix-decoder/">
   <link rel="alternate" type="application/rss+xml" title="Lureflint Threat Guides" href="https://www.lureflint.com/feed.xml">
@@ -20,19 +20,19 @@
   <meta property="og:site_name" content="Lureflint">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="ClickFix Fake-CAPTCHA Decoder — Offline PowerShell &amp; MSHTA Extractor | Lureflint">
-  <meta property="og:description" content="Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.">
+  <meta property="og:title" content="ClickFix Decoder: Offline PS &amp; MSHTA Extractor | Lureflint">
+  <meta property="og:description" content="Decode fake-CAPTCHA clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus PowerShell/MSHTA IOCs offline with zero uploads.">
   <meta property="og:url" content="https://www.lureflint.com/tools/clickfix-decoder/">
   <meta property="og:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ClickFix Fake-CAPTCHA Decoder — Offline PowerShell &amp; MSHTA Extractor | Lureflint">
-  <meta name="twitter:description" content="Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.">
+  <meta name="twitter:title" content="ClickFix Decoder: Offline PS &amp; MSHTA Extractor | Lureflint">
+  <meta name="twitter:description" content="Decode fake-CAPTCHA clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus PowerShell/MSHTA IOCs offline with zero uploads.">
   <meta name="twitter:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
   
   <link rel="stylesheet" href="../../assets/css/styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.lureflint.com/#org", "name": "Lureflint Security Research", "url": "https://www.lureflint.com/", "logo": {"@type": "ImageObject", "url": "https://www.lureflint.com/assets/icons/icon-512.png", "width": 512, "height": 512}}, {"@type": "WebSite", "@id": "https://www.lureflint.com/#website", "url": "https://www.lureflint.com/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://www.lureflint.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://www.lureflint.com/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebApplication", "name": "ClickFix Payload Decoder", "url": "https://www.lureflint.com/tools/clickfix-decoder/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Decode fake-CAPTCHA navigator.clipboard.writeText & execCommand('copy') lures plus obfuscated PowerShell/MSHTA IOCs offline."}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.lureflint.com/#org", "name": "Lureflint Security Research", "url": "https://www.lureflint.com/", "foundingDate": "2026-12-01", "logo": {"@type": "ImageObject", "url": "https://www.lureflint.com/assets/icons/icon-512.png", "width": 512, "height": 512}, "contactPoint": {"@type": "ContactPoint", "email": "xpert4cyber@gmail.com", "contactType": "security and support", "url": "https://www.lureflint.com/contact/"}, "sameAs": ["https://github.com/xpert4cyber", "https://www.xpert4cyber.com"]}, {"@type": "WebSite", "@id": "https://www.lureflint.com/#website", "url": "https://www.lureflint.com/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://www.lureflint.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://www.lureflint.com/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebApplication", "name": "ClickFix Payload Decoder", "url": "https://www.lureflint.com/tools/clickfix-decoder/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Decode fake-CAPTCHA clipboard.writeText & execCommand('copy') lures plus PowerShell/MSHTA IOCs offline with zero uploads."}]}</script>
   
   
 </head>
@@ -93,7 +93,7 @@
             <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span>/</span> <a href="../../tools/index.html">Tools</a> <span>/</span> <span>ClickFix Payload Decoder</span></nav>
             <span class="pill pill-safe" style="margin-bottom:10px">T1204.004 &bull; 100% Client-Side</span>
             <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 12px">ClickFix Payload Decoder</h1>
-            <p style="color:var(--text-secondary);max-width:740px;font-size:1.05rem;margin:0">Decode fake-CAPTCHA navigator.clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus obfuscated PowerShell/MSHTA IOCs offline.</p>
+            <p style="color:var(--text-secondary);max-width:740px;font-size:1.05rem;margin:0">Decode fake-CAPTCHA clipboard.writeText &amp; execCommand(&#x27;copy&#x27;) lures plus PowerShell/MSHTA IOCs offline with zero uploads.</p>
           </div>
         </section>
         <section class="workbench-section" id="lure-workbench" data-default-tab="clickfix" aria-label="Static Lure Dissector Tool">
@@ -152,7 +152,7 @@
         <section class="section section-alt">
           <div class="container">
             <h2 style="font-family:var(--font-display);margin-top:0">Related Static Analysis Tools</h2>
-            <div class="grid-3"><a class="card" href="../../tools/svg-phishing-analyzer/index.html"><h3>SVG Phishing Analyzer</h3><p>Inspect weaponized .svg attachments safely as inert tokens: &lt;script&gt;, &lt;foreignObject&gt;, onload=, data:text/html;base64 &amp; SMIL.</p></a><a class="card" href="../../tools/html-smuggling-extractor/index.html"><h3>HTML Smuggling Extractor</h3><p>Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.</p></a><a class="card" href="../../tools/hta-deobfuscator/index.html"><h3>HTA Static Deobfuscator</h3><p>Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.</p></a><a class="card" href="../../tools/qr-code-decoder/index.html"><h3>Offline Phishing QR Decoder</h3><p>Decode vector SVG (&lt;rect&gt;/&lt;path&gt;) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.</p></a><a class="card" href="../../tools/powershell-enc-decoder/index.html"><h3>PowerShell -enc Decoder</h3><p>Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.</p></a><a class="card" href="../../tools/xor-brute-forcer/index.html"><h3>XOR Magic-Byte Brute Forcer</h3><p>Test single-byte XOR keys (0x01–0xFF) offline against obfuscated Base64 or hex blobs, auto-ranked by MZ/ZIP/ISO/LNK headers.</p></a></div>
+            <div class="grid-3"><a class="card" href="../../tools/svg-phishing-analyzer/index.html"><h3>SVG Phishing Analyzer</h3><p>Inspect .svg attachments safely as inert text: &lt;script&gt;, &lt;foreignObject&gt;, onload=, data:text/html;base64 &amp; SMIL.</p></a><a class="card" href="../../tools/html-smuggling-extractor/index.html"><h3>HTML Smuggling Extractor</h3><p>Extract smuggled Blob, Uint8Array, atob(), and XOR payloads with magic-byte detection and local SHA-256 hashing.</p></a><a class="card" href="../../tools/hta-deobfuscator/index.html"><h3>HTA Static Deobfuscator</h3><p>Analyze .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.</p></a><a class="card" href="../../tools/qr-code-decoder/index.html"><h3>Offline Phishing QR Decoder</h3><p>Decode vector SVG (&lt;rect&gt;/&lt;path&gt;) and raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.</p></a><a class="card" href="../../tools/powershell-enc-decoder/index.html"><h3>PowerShell -enc Decoder</h3><p>Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick escapes, and unwrap nested FromBase64String layers.</p></a><a class="card" href="../../tools/xor-brute-forcer/index.html"><h3>XOR Magic-Byte Brute Forcer</h3><p>Test single-byte XOR keys (0x01-0xFF) offline on Base64 or hex blobs, ranked by MZ/ZIP/ISO/LNK magic headers.</p></a></div>
           </div>
         </section>
   </main>

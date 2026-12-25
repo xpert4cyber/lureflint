@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"build", ".git", ".github"}
+SKIP_DIRS = {"build", ".git", ".github", "demo-samples"}
 
 
 def main():

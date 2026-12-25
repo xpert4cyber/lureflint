@@ -5,6 +5,7 @@ import datetime
 import json
 import math
 import os
+import re
 import sys
 import xml.sax.saxutils as sax
 
@@ -24,35 +25,35 @@ CAT_MODULES = [
 
 MICRO_TOOLS = [
     ("clickfix-decoder", "ClickFix Payload Decoder", "clickfix",
-     "Decode fake-CAPTCHA navigator.clipboard.writeText & execCommand('copy') lures plus obfuscated PowerShell/MSHTA IOCs offline.",
-     "T1204.004", "ClickFix Fake-CAPTCHA Decoder — Offline PowerShell & MSHTA Extractor | Lureflint"),
+     "Decode fake-CAPTCHA clipboard.writeText & execCommand('copy') lures plus PowerShell/MSHTA IOCs offline with zero uploads.",
+     "T1204.004", "ClickFix Decoder: Offline PS & MSHTA Extractor | Lureflint"),
     ("svg-phishing-analyzer", "SVG Phishing Analyzer", "svg",
-     "Inspect weaponized .svg attachments safely as inert tokens: <script>, <foreignObject>, onload=, data:text/html;base64 & SMIL.",
-     "T1059.007", "Safe Phishing .svg Analyzer — Offline Script, foreignObject & Data URI Scanner | Lureflint"),
+     "Inspect .svg attachments safely as inert text: <script>, <foreignObject>, onload=, data:text/html;base64 & SMIL.",
+     "T1059.007", "Phishing SVG Analyzer: Script & Data URI Scan | Lureflint"),
     ("html-smuggling-extractor", "HTML Smuggling Extractor", "blobs",
-     "Extract smuggled Blob, Uint8Array, atob(), and XOR/RC4 payloads with automatic magic-byte detection and SHA-256 hashing.",
-     "T1027.006", "HTML Smuggling Blob Extractor — Offline Uint8Array, XOR & Magic-Byte Tool | Lureflint"),
+     "Extract smuggled Blob, Uint8Array, atob(), and XOR payloads with magic-byte detection and local SHA-256 hashing.",
+     "T1027.006", "HTML Smuggling Extractor: Blob, XOR & Magic | Lureflint"),
     ("hta-deobfuscator", "HTA Static Deobfuscator", "clickfix",
-     "Analyze weaponized .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.",
-     "T1218.005", "Free Static .hta Deobfuscator — Offline MSHTA & ActiveX Lure Analyzer | Lureflint"),
+     "Analyze .hta files, ActiveXObject calls, inline VBScript/JS, and mshta commands without Windows Script Host.",
+     "T1218.005", "HTA Deobfuscator: Offline MSHTA & ActiveX | Lureflint"),
     ("qr-code-decoder", "Offline Phishing QR Decoder", "svg",
-     "Decode vector SVG (<rect>/<path>) and embedded raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.",
-     "T1566.002", "Local SVG & Image Phishing QR Decoder — Zero-Upload Quishing Tool | Lureflint"),
+     "Decode vector SVG (<rect>/<path>) and raster PNG/JPEG/WebP QR codes locally via pure-JS Reed-Solomon math.",
+     "T1566.002", "Offline QR Decoder for SVG & Image Quishing | Lureflint"),
     ("powershell-enc-decoder", "PowerShell -enc Decoder", "decoder:b64-utf16",
-     "Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick obfuscation, and unwrap nested FromBase64String layers.",
-     "T1059.001", "Offline PowerShell -EncodedCommand Decoder — UTF-16LE Base64 Tool | Lureflint"),
+     "Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick escapes, and unwrap nested FromBase64String layers.",
+     "T1059.001", "PowerShell -EncodedCommand Offline Decoder | Lureflint"),
     ("xor-brute-forcer", "XOR Magic-Byte Brute Forcer", "decoder:xor-brute",
-     "Test single-byte XOR keys (0x01–0xFF) offline against obfuscated Base64 or hex blobs, auto-ranked by MZ/ZIP/ISO/LNK headers.",
-     "T1140", "Offline Single-Byte XOR Brute Forcer — Magic-Byte Scored Decoder | Lureflint"),
+     "Test single-byte XOR keys (0x01-0xFF) offline on Base64 or hex blobs, ranked by MZ/ZIP/ISO/LNK magic headers.",
+     "T1140", "Offline XOR Brute Forcer: Magic-Byte Scored | Lureflint"),
     ("magic-bytes-identifier", "File Magic Bytes Identifier", "decoder:magic",
-     "Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with Shannon entropy.",
-     "HEX/MIME", "File Magic Bytes & Entropy Identifier — Offline Binary Header Tool | Lureflint"),
+     "Identify 45+ executable, archive, disk-image, and script signatures from hex or Base64 bytes with entropy.",
+     "HEX/MIME", "File Magic Bytes & Entropy Checker Offline | Lureflint"),
     ("sha256-hash-calculator", "SHA-256 / SHA-1 / MD5 Hasher", "decoder:sha256",
-     "Compute FIPS 180-4 SHA-256, SHA-1, and MD5 hashes locally in browser memory — zero uploads, works over file:// too.",
-     "CRYPTO", "Zero-Upload SHA-256, SHA-1 & MD5 Hash Calculator — Offline SOC Utility | Lureflint"),
+     "Compute FIPS 180-4 SHA-256, SHA-1, and MD5 hashes locally in browser RAM with zero uploads and file:// support.",
+     "CRYPTO", "Offline SHA-256, SHA-1 & MD5 Hash Calculator | Lureflint"),
     ("ioc-url-defanger", "IOC & URL Defanger", "decoder:defang",
-     "Defang phishing URLs, domains, IPv4 addresses, and email addresses cleanly (hxxps://, [.], [@]) for tickets and advisories.",
-     "DEFANG", "Free IOC & URL Defanger — Safe SOC Ticket Formatter | Lureflint"),
+     "Defang phishing URLs, domains, IPv4 addresses, and emails cleanly (hxxps://, [.], [@]) for SOC tickets.",
+     "DEFANG", "Free IOC & URL Defanger for SOC Tickets | Lureflint"),
 ]
 
 EXT_REFS = {
@@ -105,19 +106,47 @@ def rel_for(path_parts):
     return "../" * path_parts if path_parts > 0 else "./"
 
 
+def md_inline_code(text):
+    """Convert inline markdown backticks (`...`) cleanly to escaped HTML <code>...</code>."""
+    return re.sub(r"`([^`]+)`", lambda m: f"<code>{esc(m.group(1))}</code>", text)
+
+
+def clamp_desc(text, max_len=152):
+    """Clamp meta description cleanly on a word boundary within max_len chars."""
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(t) <= max_len:
+        return t
+    cut = t[:max_len - 1].rsplit(" ", 1)[0].rstrip(",;:-&/")
+    if not cut.endswith("."):
+        cut += "."
+    return cut
+
+
 def org_node(cfg):
-    return {
+    social = cfg.get("social", {})
+    same_as = [u for u in (social.get("github"), social.get("website"), social.get("x")) if u]
+    node = {
         "@type": "Organization",
         "@id": cfg["domain"].rstrip("/") + "/#org",
         "name": cfg["organizationName"],
         "url": cfg["domain"].rstrip("/") + "/",
+        "foundingDate": cfg.get("foundingDate", "2026-12-01"),
         "logo": {
             "@type": "ImageObject",
             "url": cfg["domain"].rstrip("/") + "/assets/icons/icon-512.png",
             "width": 512,
             "height": 512
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": cfg["contactEmail"],
+            "contactType": "security and support",
+            "url": cfg["domain"].rstrip("/") + "/contact/"
         }
     }
+    if same_as:
+        node["sameAs"] = same_as
+    return node
 
 
 def website_node(cfg):
@@ -251,41 +280,43 @@ def build_post_obj(cat_meta, raw_tuple, idx, global_idx, base_date):
         slug, title, field_a, field_b, mitre, risk, snippet, detect_focus, unique_note = raw_tuple
         field_c = mitre
 
-    # Varied SEO title pattern (prevents identical template shape across 520 URLs!)
+    # Varied SEO title pattern strictly <= 60 plain-text chars (no SERP truncation!)
     title_patterns = [
         f"{title} | Lureflint",
-        f"{title} — Static SOC Guide",
-        f"{title}: Detection & Triage",
-        f"{title} (Offline Analysis)",
-        f"{title} | Threat Reference",
-        f"{title} — Analyst Field Note",
+        f"{title} - SOC Guide",
+        f"{title}: Triage & Rules",
+        f"{title} (Offline)",
+        f"{title} | Reference",
+        f"{title} - Field Note",
     ]
-    seo_title = title_patterns[global_idx % len(title_patterns)]
-    if len(seo_title) > 68:
-        seo_title = f"{title} | Lureflint"
+    preferred = title_patterns[global_idx % len(title_patterns)]
+    if len(preferred) <= 60:
+        seo_title = preferred
+    else:
+        fitting = [p for p in title_patterns if len(p) <= 60]
+        seo_title = fitting[0] if fitting else (title if len(title) <= 60 else title[:57].rsplit(" ", 1)[0])
 
-    # Authentic staggered lastmod across 60 days prior to 2026-12-23
+    # Authentic staggered lastmod across 60 days prior to lastUpdated
     pub_date = (base_date - datetime.timedelta(days=(global_idx % 75))).isoformat()
     mod_date = (base_date - datetime.timedelta(days=(global_idx % 28))).isoformat()
 
-    # Category-specific rich prose so articles read naturally and uniquely
+    # Category-specific descriptions strictly <= 152 chars on clean word boundaries
     desc_map = {
-        "clickfix-lures": f"{unique_note} Covers {field_b} extraction, {field_c} targeting, and {mitre} defensive triage.",
-        "svg-phishing": f"{unique_note} Details {field_b} static parsing inside .svg files, {field_c} handling, and local decoding.",
-        "html-smuggling": f"{unique_note} Walks through {field_b} extraction, magic-byte checks, SHA-256 pivoting, and {mitre} defense.",
-        "lolbins-execution": f"{unique_note} Documents {field_a} abused flag {field_b} on {field_c} with EDR hunting and hardening.",
-        "obfuscation-encoding": f"{unique_note} Explains static reversal of {field_b} ({field_a}) safely with zero eval() execution.",
-        "file-magic-forensics": f"{unique_note} Lists hex signature {field_a} at offset {field_b} for {field_c} smuggling triage.",
-        "detection-rules": f"{unique_note} Ready-to-tune {field_a} rule for {field_b} targeting {mitre} with false-positive notes.",
-        "soc-playbooks": f"{unique_note} Actionable {field_a} procedure ({field_b}) mapped to {mitre} for Tier-1/Tier-2 teams.",
-        "tool-comparisons": f"{unique_note} Compares {field_a} workflows for {field_b} teams prioritizing zero-leak static analysis.",
+        "clickfix-lures": f"{unique_note} Covers {field_b} extraction and {mitre} defense.",
+        "svg-phishing": f"{unique_note} Explains {field_b} static parsing inside .svg files.",
+        "html-smuggling": f"{unique_note} Covers {field_b}, magic bytes, and SHA-256 triage.",
+        "lolbins-execution": f"{unique_note} Covers {field_a} ({field_b}) on {field_c}.",
+        "obfuscation-encoding": f"{unique_note} Reverses {field_b} ({field_a}) safely offline.",
+        "file-magic-forensics": f"{unique_note} Magic bytes {field_a} at {field_b} ({field_c}).",
+        "detection-rules": f"{unique_note} {field_a} rule for {field_b} ({mitre}).",
+        "soc-playbooks": f"{unique_note} {field_a} ({field_b}) mapped to {mitre}.",
+        "tool-comparisons": f"{unique_note} {detect_focus}",
     }
-    meta_desc = desc_map[cslug][:158]
+    meta_desc = clamp_desc(desc_map[cslug], 152)
 
     direct_answer = (
-        f"{title} maps to {mitre} ({risk} severity). {unique_note} "
-        f"During static triage, {detect_focus.lower().rstrip('.')}, keeping untrusted artifacts "
-        f"completely offline inside an inert text parser rather than executing them or uploading victim data to public sandboxes."
+        f"{title} ({mitre}, {risk} risk): {unique_note} "
+        f"Recommended check: {detect_focus}"
     )
 
     return {
@@ -441,7 +472,7 @@ def render_post_page(cfg, post, all_posts, by_cat):
             f"<p><strong>{esc(post['title'])}</strong> falls under the <strong>{esc(post['field_a'])}</strong> family "
             f"and commonly presents via <code>{esc(post['field_b'])}</code>. {esc(post['unique_note'])}</p>"
             f"<p>Crucially, attackers rely on analysts pasting unknown layers into unsafe online evaluators or executing "
-            f"`eval()` locally. Deterministic static folding strips escapes and decodes buffers cleanly in milliseconds "
+            f"<code>eval()</code> locally. Deterministic static folding strips escapes and decodes buffers cleanly in milliseconds "
             f"without invoking attacker logic.</p>"
         )
         triage_steps = [
@@ -493,29 +524,79 @@ def render_post_page(cfg, post, all_posts, by_cat):
             f"# Suggested workflow: Inspect statically in Lureflint -> pivot SHA-256 & defanged URLs in EDR/SIEM"
         )
 
-    hardening_items = [
-        "Block or quarantine high-risk inbound email attachments (`.hta`, `.svgz`, `.iso`, `.vhd`, `.vhdx`, `.lnk`, `.wsf`, `.jse`, `.vbe`).",
-        "Inspect allowed `.svg` files structurally for `<script>`, `<foreignObject>`, inline `on*=`, `data:text/html`, and embedded QR codes.",
-        "Harden Windows endpoints with AppLocker/WDAC blocking `mshta.exe`, disabling Windows Script Host (WSH), and enabling PowerShell ScriptBlock Logging (Event 4104).",
-        "Deploy phishing-resistant FIDO2/WebAuthn MFA and device-compliant Conditional Access to neutralize mobile quishing credential harvests.",
-        "Train staff that no legitimate website or CAPTCHA ever requests pressing Win+R, Ctrl+V, or pasting commands into a Terminal.",
-    ]
+    hardening_by_cat = {
+        "clickfix-lures": [
+            f"Restrict {post['field_b']} abuse exposure by training staff on {post['field_a']} pretexts.",
+            f"Apply OS controls targeting {post['field_c']} (NoRun policy where feasible, AppLocker/WDAC blocking mshta.exe).",
+            "Monitor HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU and TypedPaths for pasted commands.",
+            "Enable PowerShell ScriptBlock Logging (Event 4104) to capture decoded child layers.",
+        ],
+        "svg-phishing": [
+            f"Inspect inbound .svg attachments structurally for {post['field_b']} before delivery.",
+            f"Enforce Content-Disposition: attachment, X-Content-Type-Options: nosniff, and sandbox CSP on {post['field_c']} endpoints.",
+            "Decode vector and raster QR codes offline prior to allowing user access.",
+            "Pair phishing-resistant FIDO2/WebAuthn MFA with Conditional Access to blunt mobile quishing.",
+        ],
+        "html-smuggling": [
+            f"Quarantine email attachments combining {post['field_b']} with archive/disk-image downloads (.iso, .vhd, .lnk, .hta).",
+            "Disable consumer ISO/VHD auto-mount and Windows Script Host (WSH) via GPO/Intune.",
+            "Track Mark-of-the-Web FileOriginUrl starting with blob: inside EDR file-creation events.",
+            "Keep carved payloads strictly named .bin.defanged during lab handoffs.",
+        ],
+        "lolbins-execution": [
+            f"Restrict {post['field_a']} on standard {post['field_c']} endpoints via WDAC or AppLocker.",
+            f"Alert on abnormal parent processes (explorer.exe, browsers, Office) passing {post['field_b']}.",
+            "Block outbound HTTP(S) egress from non-browser interpreters where operationally feasible.",
+            "Deploy ASR rules targeting obfuscated scripts and child script execution.",
+        ],
+        "obfuscation-encoding": [
+            f"Normalize {post['field_b']} ({post['field_a']}) statically before running gateway or SIEM regexes.",
+            "Re-scan decoded text iteratively to uncover stacked 2-to-3-layer encoding chains.",
+            "Block script hosts executing dynamically evaluated strings (eval, Function, IEX) via ASR/CLM.",
+            "Avoid pasting sensitive phishing source into third-party online evaluators.",
+        ],
+        "file-magic-forensics": [
+            f"Validate raw bytes {post['field_a']} at offset {post['field_b']} rather than trusting {post['field_c']} extensions.",
+            "Scan secondary offsets and trailing bytes past EOF markers to expose polyglots.",
+            "Flag declared MIME vs magic-byte mismatches inside email gateways and proxy logs.",
+            "Correlate unknown magic headers with Shannon entropy (>7.5 indicates encrypted or compressed blobs).",
+        ],
+        "detection-rules": [
+            f"Verify {post['field_b']} logging prerequisites before enabling this {post['field_a']} rule.",
+            f"Pilot {post['mitre']} alerts in monitor-only mode for 48-72 hours to baseline admin noise.",
+            "Scope allowlists tightly to signed binaries and verified parent paths, never wide folders.",
+            "Store tuned rule revisions in Git alongside benign synthetic regression tests.",
+        ],
+        "soc-playbooks": [
+            f"Standardize {post['field_a']} triage steps across {post['field_b']} shifts to cut dwell time.",
+            "Deduplicate incoming phishing queues by SHA-256 before performing deep static analysis.",
+            "Confirm execution telemetry before escalating to host isolation and token revocation.",
+            "Scrub recipient PII and internal hostnames before sharing indicators externally.",
+        ],
+        "tool-comparisons": [
+            f"Choose privacy-preserving local tooling for {post['field_b']} tickets carrying confidential data.",
+            "Reserve external dynamic sandboxes for redacted, non-PII artifacts requiring runtime tracing.",
+            "Document parser versions and SHA-256 digests so triage stays reproducible across teams.",
+            "Maintain offline fallback utilities for air-gapped or restricted jump hosts.",
+        ],
+    }
+    hardening_items = hardening_by_cat[cslug]
 
     faqs = [
-        (f"Is {post['title']} safe to analyze in a web browser?",
-         "Never open suspicious phishing HTML, SVG, or HTA files directly in a browser tab or iframe. Paste or drop them into Lureflint instead, which reads them solely as inert text tokens in client-side memory with zero execution and zero external network requests."),
-        (f"Which MITRE ATT&CK technique aligns with {post['title']}?",
-         f"This pattern aligns primarily with {post['mitre']} ({post['risk']} baseline risk). Always evaluate actual execution telemetry (such as RunMRU, EDR process trees, or proxy logs) to determine incident severity."),
-        ("Why should SOC analysts avoid uploading phishing HTML to public sandboxes?",
-         "Targeted phishing HTML and SVG attachments often embed recipient email addresses, company names, internal SSO URLs, or invoice metadata. Static local extraction yields the same decoded IOCs and SHA-256 hashes with zero external data exposure.")
+        (f"How do analysts recognize {post['title']}?",
+         f"{post['unique_note']} Primary indicator to inspect: {post['field_b']} (aligned with {post['mitre']}, {post['risk']} risk)."),
+        (f"What is the best detection focus for {post['field_a']}?",
+         f"{post['detect_focus']} Cross-check static findings against endpoint telemetry ({post['field_c']}) before initiating containment."),
+        (f"Should {post['slug'].replace('-', ' ')} samples be opened in a live browser?",
+         f"No. Tokenize suspect artifacts strictly as inert text offline rather than opening them in tabs or iframes; pivot locally computed SHA-256 digests inside internal EDR/SIEM tools."),
     ]
 
     faq_html = "".join(
-        f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-body">{esc(a)}</div></details>'
+        f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-body">{md_inline_code(esc(a))}</div></details>'
         for q, a in faqs
     )
-    steps_html = "".join(f"<li>{s}</li>" for s in triage_steps)
-    harden_html = "".join(f"<li>{esc(h)}</li>" for h in hardening_items)
+    steps_html = "".join(f"<li>{md_inline_code(s)}</li>" for s in triage_steps)
+    harden_html = "".join(f"<li>{md_inline_code(esc(h))}</li>" for h in hardening_items)
     related_html = "".join(
         f'<a class="card" href="{rel}posts/{p["slug"]}/index.html" style="padding:14px">'
         f'<span class="pill pill-cyan" style="align-self:flex-start;margin-bottom:8px">{esc(p["cat_name"])}</span>'
@@ -889,7 +970,13 @@ def main():
             "alternateName": "Lureflint Static Lure Dissector",
             "url": domain + "/",
             "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Any (Web Browser — Offline Capable)",
+            "operatingSystem": "Any (Web Browser - Offline Capable)",
+            "browserRequirements": "Requires JavaScript enabled; works offline and over file://",
+            "isAccessibleForFree": True,
+            "datePublished": cfg.get("foundingDate", "2026-12-01"),
+            "dateModified": cfg.get("lastUpdated", "2026-12-25"),
+            "author": {"@id": domain + "/#org"},
+            "publisher": {"@id": domain + "/#org"},
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "description": cfg["tagline"],
             "featureList": [
@@ -905,8 +992,8 @@ def main():
     ]
     write_file(os.path.join(ROOT, "index.html"), render_page(
         cfg, rel="./", canonical_path="/",
-        title="Lureflint — HTML Smuggling, Phishing .svg & ClickFix Static Lure Dissector",
-        description="Free 100% offline static dissector for HTML smuggling, weaponized .svg attachments, ClickFix fake-CAPTCHA payloads, local QR codes, XOR magic bytes, and SHA-256 IOCs.",
+        title="Lureflint: HTML Smuggling, Phishing SVG & ClickFix Analyzer",
+        description="Free offline static dissector for HTML smuggling, phishing .svg, and ClickFix lures: decode PS/MSHTA, local QR codes, XOR magic bytes, and SHA-256 IOCs.",
         body_html=home_body, jsonld=home_ld, include_tool_js=True, active_nav="home"
     ))
 
@@ -920,8 +1007,8 @@ def main():
     )
     write_file(os.path.join(ROOT, "tools", "index.html"), render_page(
         cfg, rel="../", canonical_path="/tools/",
-        title="10 Free Offline SOC Phishing & Lure Analysis Tools | Lureflint",
-        description="Suite of 10 zero-upload browser security tools: ClickFix decoder, SVG phishing analyzer, HTML smuggling extractor, offline QR decoder, XOR brute-forcer, and SHA-256 hasher.",
+        title="10 Free Offline SOC Lure Analysis Tools | Lureflint",
+        description="Ten zero-upload browser security tools: ClickFix decoder, SVG analyzer, HTML smuggling extractor, offline QR decoder, XOR brute-forcer, and SHA-256 hasher.",
         body_html=f'''<section class="section"><div class="container">
           <div class="section-head"><h1>Offline Static Analysis Tool Suite</h1>
           <p>Every utility executes locally inside your browser memory with zero network telemetry, zero iframe rendering, and instant copy/export outputs.</p></div>
@@ -1053,11 +1140,12 @@ def main():
           <div class="grid-3" id="guide-grid">{cards}</div>
           <nav class="pagination" aria-label="Pagination">{"".join(pag_links)}</nav>
         </div></section>'''
-        page_desc = (
+        page_desc = clamp_desc(
             f"Browse {len(all_posts)} SOC static analysis guides, YARA/Sigma/KQL rules, magic-byte tables, ClickFix dissections, and SVG quishing references."
             if is_first else
-            f"Page {pg} of {total_hub_pages} in Lureflint's {len(all_posts)}-guide SOC library, featuring {chunk[0]['title']} through {chunk[-1]['title']}."
-        )[:158]
+            f"Guides page {pg} of {total_hub_pages}: {chunk[0]['title']} through {chunk[-1]['title']}.",
+            152
+        )
         write_file(out_path, render_page(
             cfg, rel=rel, canonical_path=canon,
             title=f"Security Guides & Playbooks ({'All ' + str(len(all_posts)) if is_first else 'Page ' + str(pg)}) | Lureflint",
@@ -1082,7 +1170,7 @@ def main():
     )
     write_file(os.path.join(ROOT, "samples", "index.html"), render_page(
         cfg, rel="../", canonical_path="/samples/",
-        title="Safe Synthetic Phishing, SVG QR & ClickFix Test Fixtures | Lureflint",
+        title="Safe Synthetic Phishing, SVG QR & ClickFix Demos | Lureflint",
         description="Six 100% benign synthetic HTML smuggling, weaponized SVG, vector QR code, HTA, and ClickFix test artifacts using .invalid domains for safe training.",
         body_html=f'''<section class="section"><div class="container">
           <nav class="breadcrumbs"><a href="../index.html">Home</a> <span>/</span> <span>Samples</span></nav>
@@ -1103,7 +1191,7 @@ def main():
          <h2>Why 100% Client-Side?</h2><p>Phishing HTML and SVG files routinely embed target email addresses, corporate SSO URLs, invoice totals, and internal branding. Keeping analysis strictly inside local browser memory eliminates external data exposure, speeds up triage to milliseconds, and aligns with GDPR, HIPAA, and enterprise data-minimization rules.</p>
          <h2>What Makes Our Content Different</h2><p>Alongside the interactive workbench, Lureflint maintains 520+ structured, technically grounded reference guides covering ClickFix families, SVG/quishing vectors, smuggling primitives, LOLBins, encodings, file magic bytes, YARA/Sigma/KQL rules, and defensive playbooks — written exclusively for authorized defenders and learners.</p>"""),
         ("contact", "Contact Lureflint — Feedback, Corrections & Security Reports",
-         "Reach the Lureflint team for parser bug reports, detection rule improvements, educational licensing, or responsible security disclosures via email or our contact form.",
+         "Reach Lureflint for parser bug reports, detection rule improvements, educational licensing, or security disclosures via email or form.",
          "Contact Lureflint",
          "Questions, false-negative sample structures, documentation corrections, or partnership inquiries are always welcome.",
          f"""<h2 class="sr-only">Contact Channels</h2>
@@ -1167,8 +1255,8 @@ def main():
          </form>
          <h2>Security &amp; Vulnerability Disclosure</h2><p>If you discover an XSS edge case, parser crash, or logic bug in Lureflint's static tokenizer or QR decoder, please report it privately to <a href="mailto:{esc(cfg['securityEmail'])}">{esc(cfg['securityEmail'])}</a> or review our <a href="../security/index.html">Security Policy</a>.</p>
          <h2>Developer &amp; Source</h2><p>Developed by <a href="{esc(cfg.get('developerUrl', 'https://github.com/xpert4cyber'))}" rel="noopener noreferrer" target="_blank">{esc(cfg.get('developerName', 'Xpert4Cyber'))}</a> &middot; Repository: <a href="{esc(cfg['repoUrl'])}" rel="noopener noreferrer" target="_blank">{esc(cfg['repoUrl'])}</a></p>"""),
-        ("privacy-policy", "Privacy Policy — Zero-Upload Analysis & Advertising Disclosure | Lureflint",
-         "Read Lureflint's privacy policy covering 100% local in-browser file analysis, zero artifact uploads, theme preferences, cookies, and Google AdSense disclosures.",
+        ("privacy-policy", "Privacy Policy — Zero-Upload & Ad Disclosure | Lureflint",
+         "Privacy policy covering local in-browser analysis, zero artifact uploads, theme preferences, FormSubmit contact mail, and AdSense notices.",
          "Privacy Policy",
          "Effective Date: December 23, 2026 — Lureflint processes all pasted and dropped security artifacts strictly inside your local browser.",
          """<h2>1. Zero Artifact Upload &amp; Local Processing</h2><p>All files, scripts, images, and text pasted or dropped into Lureflint's dissector, QR decoder, XOR brute-forcer, or hash calculator are processed exclusively client-side in your browser's RAM. Lureflint does not transmit, store, inspect, or log analyzed artifacts on any remote server.</p>
@@ -1289,7 +1377,7 @@ def main():
         os.path.join(ROOT, "sitemap", "index.html"),
         render_static_doc_page(
             cfg, "sitemap",
-            "HTML Sitemap — All Tools, Categories & 520+ Guides | Lureflint",
+            "HTML Sitemap — Tools, Categories & 520 Guides | Lureflint",
             "Complete human-readable directory of Lureflint's static lure analysis tools, trust pages, 9 category hubs, and 520+ cybersecurity guides.",
             "HTML Sitemap",
             "Navigate every tool, documentation page, category hub, and guide published on Lureflint.",
@@ -1302,7 +1390,7 @@ def main():
     write_file(os.path.join(ROOT, "404.html"), render_page(
         cfg, rel=root_rel, canonical_path="/404.html",
         title="Page Not Found | Lureflint",
-        description="The requested Lureflint resource could not be found. Return to the Static Lure Dissector or search all 520+ security guides.",
+        description="That page could not be found. Return to the Static Lure Dissector or search 520 offline phishing and detection guides.",
         robots="noindex, follow",
         body_html=f'''<section class="section" style="text-align:center;padding:84px 0">
           <div class="container" style="max-width:620px">
@@ -1364,33 +1452,39 @@ def main():
     sm_index.append('</sitemapindex>')
     write_file(os.path.join(ROOT, "sitemap.xml"), "\n".join(sm_index) + "\n")
 
-    # robots.txt (explicit search + AI search bot clarity; no hidden blocks)
-    robots_txt = f"""# Lureflint robots.txt — Search & AI Search Crawler Access Policy
+    # robots.txt (pure ASCII, explicit search + AI search bot clarity, protects /build/ and /demo-samples/)
+    robots_txt = f"""# Lureflint robots.txt -- Search & AI Search Crawler Access Policy
 User-agent: Googlebot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 User-agent: Applebot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
-# Optional model-training crawler controls (uncomment if you prefer opting out of training only):
+# Optional model-training crawler controls (uncomment if opting out of training only):
 # User-agent: GPTBot
 # Disallow: /
 # User-agent: ClaudeBot
@@ -1399,14 +1493,22 @@ Disallow: /build/
 # Disallow: /
 # User-agent: CCBot
 # Disallow: /
+# User-agent: Applebot-Extended
+# Disallow: /
 
 User-agent: *
 Allow: /
 Disallow: /build/
+Disallow: /demo-samples/
 
 Sitemap: {domain}/sitemap.xml
 """
     write_file(os.path.join(ROOT, "robots.txt"), robots_txt)
+
+    # IndexNow domain ownership key file (for Bing / Copilot / IndexNow instant indexing)
+    in_key = cfg.get("indexNowKey", "").strip()
+    if in_key and "replace-before-live" not in in_key:
+        write_file(os.path.join(ROOT, f"{in_key}.txt"), in_key + "\n")
 
     # RSS 2.0 feed (latest 40 guides)
     rss_items = []

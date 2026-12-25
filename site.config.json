@@ -12,7 +12,7 @@
   "authorRole": "SOC Detection Engineering & Static Malware Analysis",
   "organizationName": "Lureflint Security Research",
   "foundingDate": "2026-12-01",
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-25",
   "language": "en",
   "locale": "en_US",
   "themeColor": "#060a12",
@@ -27,7 +27,7 @@
     "hubInline": ""
   },
   "analyticsId": "",
-  "indexNowKey": "lureflint-indexnow-key-replace-before-live",
+  "indexNowKey": "97a5c305f03c43b4968f8e90b3821834",
   "donateUrl": "https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G",
   "developerName": "Xpert4Cyber",
   "developerUrl": "https://github.com/xpert4cyber",
@@ -35,6 +35,7 @@
   "postsPerHubPage": 24,
   "social": {
     "github": "https://github.com/xpert4cyber",
+    "website": "https://www.xpert4cyber.com",
     "x": ""
   }
 }

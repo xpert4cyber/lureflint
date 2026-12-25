@@ -23,13 +23,16 @@
   <meta property="og:title" content="PowerShell -EncodedCommand Offline Decoder | Lureflint">
   <meta property="og:description" content="Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick escapes, and unwrap nested FromBase64String layers.">
   <meta property="og:url" content="https://www.lureflint.com/tools/powershell-enc-decoder/">
-  <meta property="og:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
+  <meta property="og:image" content="https://www.lureflint.com/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lureflint — Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PowerShell -EncodedCommand Offline Decoder | Lureflint">
   <meta name="twitter:description" content="Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick escapes, and unwrap nested FromBase64String layers.">
-  <meta name="twitter:image" content="https://www.lureflint.com/assets/svg/og-image.svg">
+  <meta name="twitter:image" content="https://www.lureflint.com/assets/images/og-image.png">
+  <meta name="twitter:image:alt" content="Lureflint — Static HTML Smuggling, Phishing SVG &amp; ClickFix Lure Dissector">
   
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.lureflint.com/#org", "name": "Lureflint Security Research", "url": "https://www.lureflint.com/", "foundingDate": "2026-12-01", "logo": {"@type": "ImageObject", "url": "https://www.lureflint.com/assets/icons/icon-512.png", "width": 512, "height": 512}, "contactPoint": {"@type": "ContactPoint", "email": "xpert4cyber@gmail.com", "contactType": "security and support", "url": "https://www.lureflint.com/contact/"}, "sameAs": ["https://github.com/xpert4cyber", "https://www.xpert4cyber.com"]}, {"@type": "WebSite", "@id": "https://www.lureflint.com/#website", "url": "https://www.lureflint.com/", "name": "Lureflint", "description": "Static HTML Smuggling, Phishing SVG & ClickFix Lure Dissector", "publisher": {"@id": "https://www.lureflint.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://www.lureflint.com/guides/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "WebApplication", "name": "PowerShell -enc Decoder", "url": "https://www.lureflint.com/tools/powershell-enc-decoder/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Decode UTF-16LE Base64 -EncodedCommand payloads, strip backtick escapes, and unwrap nested FromBase64String layers."}]}</script>
@@ -97,13 +100,13 @@
           </div>
         </section>
         <section class="section" style="padding-top:10px"><div class="container"><h2 class="sr-only">Interactive Decoder Workbench</h2><div class="decoder-box">
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-    <h3 style="margin:0;font-family:var(--font-display)">Offline Quick Decoder Workbench</h3>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+  <div class="decoder-head">
+    <h3>Offline Quick Decoder Workbench</h3>
+    <div class="decoder-controls">
       <label for="dec-op" class="sr-only">Transform Operation</label>
-      <select id="dec-op" class="search-input" style="flex:0 0 auto;padding:8px 12px"><option value="b64-utf16" selected>Base64 → UTF-16LE (PowerShell -enc)</option><option value="b64-utf8">Base64 → UTF-8 Decode</option><option value="b64-enc">UTF-8 → Base64 Encode</option><option value="b32-dec">Base32 Decode</option><option value="hex-dec">Hex String → Text</option><option value="url-dec">URL / Percent Decode</option><option value="html-ent">HTML Entity Decode</option><option value="ps-clean">PowerShell / CMD Deobfuscator</option><option value="reverse">Reverse String</option><option value="xor-brute">XOR Brute-Force (0x01–0xFF, Magic Scored)</option><option value="xor-key">XOR With Custom Key (Hex or Text)</option><option value="magic">Identify Magic Bytes + Entropy + SHA-256</option><option value="sha256">Compute SHA-256 / SHA-1 / MD5</option><option value="defang">Defang URLs / Domains / IPs / Emails</option></select>
+      <select id="dec-op" class="search-input decoder-op"><option value="b64-utf16" selected>Base64 → UTF-16LE (PowerShell -enc)</option><option value="b64-utf8">Base64 → UTF-8 Decode</option><option value="b64-enc">UTF-8 → Base64 Encode</option><option value="b32-dec">Base32 Decode</option><option value="hex-dec">Hex String → Text</option><option value="url-dec">URL / Percent Decode</option><option value="html-ent">HTML Entity Decode</option><option value="ps-clean">PowerShell / CMD Deobfuscator</option><option value="reverse">Reverse String</option><option value="xor-brute">XOR Brute-Force (0x01–0xFF, Magic Scored)</option><option value="xor-key">XOR With Custom Key (Hex or Text)</option><option value="magic">Identify Magic Bytes + Entropy + SHA-256</option><option value="sha256">Compute SHA-256 / SHA-1 / MD5</option><option value="defang">Defang URLs / Domains / IPs / Emails</option></select>
       <label for="dec-key" class="sr-only">Optional XOR Key</label>
-      <input id="dec-key" class="search-input" type="text" placeholder="XOR key (e.g. 0x42)" style="width:155px;flex:0 0 auto;padding:8px 12px">
+      <input id="dec-key" class="search-input decoder-key" type="text" placeholder="XOR key (e.g. 0x42)">
       <button type="button" id="dec-run" class="btn btn-primary btn-sm">Transform</button>
       <button type="button" id="dec-copy" class="btn btn-secondary btn-sm">Copy Output</button>
     </div>
